@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Guitar Flashcard — Luyện Đọc Nốt</title>
+  <title>Guitar Flashcard — Tên nốt & Bấm cần đàn</title>
   <style>
     :root {
-      --bg: #0b1120;
+      --bg: #0f172a;
       --surface: #1e293b;
-      --surface-dark: #0f172a;
+      --surface-dark: #0b1120;
       --border: #334155;
       --text: #f8fafc;
       --text-muted: #94a3b8;
@@ -46,7 +46,7 @@
       display: flex;
       flex-direction: column;
       padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
-      gap: 10px;
+      gap: 9px;
     }
 
     /* 1. Thanh điều khiển trên cùng */
@@ -56,26 +56,31 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 0 12px;
-      overflow: hidden;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .header::-webkit-scrollbar {
+      display: none;
     }
 
     .header-left,
     .header-right {
       display: flex;
       align-items: center;
-      gap: 8px;
-      min-width: 0;
+      gap: 7px;
+      flex-shrink: 0;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       white-space: nowrap;
       flex-shrink: 0;
     }
@@ -95,7 +100,7 @@
     }
 
     .brand-title {
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: 800;
       letter-spacing: -0.01em;
     }
@@ -103,7 +108,7 @@
     .segmented {
       display: flex;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
       background: var(--surface-dark);
       padding: 3px;
       border-radius: 10px;
@@ -115,9 +120,9 @@
       border: none;
       background: transparent;
       color: var(--text-muted);
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      padding: 6px 10px;
+      padding: 6px 9px;
       border-radius: 7px;
       cursor: pointer;
       white-space: nowrap;
@@ -134,8 +139,8 @@
       background: var(--surface-dark);
       border: 1px solid var(--border);
       border-radius: 9px;
-      padding: 6px 10px;
-      font-size: 0.84rem;
+      padding: 6px 9px;
+      font-size: 0.8rem;
       font-weight: 800;
       color: #e2e8f0;
       white-space: nowrap;
@@ -147,20 +152,24 @@
       color: var(--sky);
     }
 
+    .pill-stat.score-pill span {
+      color: var(--amber-light);
+    }
+
     .hdr-btn {
-      height: 36px;
-      padding: 0 11px;
+      height: 35px;
+      padding: 0 10px;
       border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--surface-dark);
       color: var(--text);
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
       white-space: nowrap;
       flex-shrink: 0;
       transition: transform 0.08s ease, background 0.15s ease;
@@ -171,8 +180,8 @@
     }
 
     .hdr-btn.auto-on {
-      border-color: rgba(16, 185, 129, 0.7);
-      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(16, 185, 129, 0.65);
+      background: rgba(16, 185, 129, 0.16);
       color: var(--emerald-light);
     }
 
@@ -182,7 +191,7 @@
       color: var(--amber-light);
     }
 
-    /* 2. Khu vực chính 2 cột (Tỷ lệ 28fr / 72fr) */
+    /* 2. Khu vực chính 2 cột (Mặc định ngang: 28fr / 72fr) */
     .main-grid {
       flex: 1;
       min-height: 0;
@@ -195,18 +204,19 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 12px 14px;
+      padding: 10px 14px;
       display: flex;
       flex-direction: column;
       min-height: 0;
       min-width: 0;
     }
 
-    /* Cột trái (28%): Khuông nhạc Khóa Sol */
+    /* Cột trái: Khuông nhạc Khóa Sol */
     .left-panel {
       justify-content: space-between;
       align-items: center;
       cursor: pointer;
+      gap: 6px;
     }
 
     .left-panel:active {
@@ -240,9 +250,9 @@
       display: block;
     }
 
-    .replay-hint {
-      font-size: 0.78rem;
-      font-weight: 700;
+    .staff-status-pill {
+      font-size: 0.8rem;
+      font-weight: 800;
       color: var(--sky);
       text-align: center;
       padding: 4px 10px;
@@ -252,10 +262,16 @@
       white-space: nowrap;
     }
 
-    /* Cột phải (72%): Cần đàn 12 ngăn + Thông báo kết quả + Đếm ngược */
+    .staff-status-pill.done {
+      color: var(--emerald-light);
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+
+    /* Cột phải: Cần đàn 12 ngăn + Thanh thông báo vị trí */
     .right-panel {
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .fretboard-wrap {
@@ -275,43 +291,53 @@
       width: 100%;
       height: 100%;
       display: block;
+      touch-action: manipulation;
     }
 
+    .hit-target {
+      cursor: pointer;
+    }
+
+    .wrong-flash {
+      animation: wrongPulse 0.45s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes wrongPulse {
+      0% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    /* Banner phản hồi */
     .feedback-box {
       background: var(--surface-dark);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 14px;
+      border-radius: 12px;
+      padding: 8px 14px;
       display: flex;
-      flex-direction: column;
-      gap: 7px;
-      flex-shrink: 0;
-    }
-
-    .feedback-header {
-      display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
+      flex-shrink: 0;
     }
 
     .feedback-main {
-      font-size: 1.15rem;
+      font-size: 1rem;
       font-weight: 800;
       color: var(--text);
     }
 
     .feedback-sub {
       font-size: 0.96rem;
-      color: #f8fafc;
       font-weight: 800;
+      color: #ffffff;
       letter-spacing: 0.01em;
     }
 
     .feedback-box.correct {
-      border-color: rgba(16, 185, 129, 0.7);
-      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.75);
+      background: rgba(16, 185, 129, 0.16);
     }
 
     .feedback-box.correct .feedback-main {
@@ -319,26 +345,98 @@
     }
 
     .feedback-box.wrong {
-      border-color: rgba(244, 63, 94, 0.7);
-      background: rgba(244, 63, 94, 0.14);
+      border-color: rgba(244, 63, 94, 0.75);
+      background: rgba(244, 63, 94, 0.16);
     }
 
     .feedback-box.wrong .feedback-main {
       color: var(--rose-light);
     }
 
-    .timer-row {
+    /* 3. Thanh đáp án cạnh dưới */
+    .answers-dock {
+      width: 100%;
+      flex-shrink: 0;
       display: flex;
+      justify-content: space-between;
       align-items: center;
       gap: 10px;
+      min-height: 80px;
+    }
+
+    .answers-left,
+    .answers-right {
+      display: flex;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .answers-dock.fret-mode {
+      min-height: 52px;
+      justify-content: center;
+    }
+
+    .answers-dock.fret-mode .answers-left,
+    .answers-dock.fret-mode .answers-right {
+      display: none;
+    }
+
+    .center-slot {
+      flex: 1;
+      min-width: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 0 6px;
+    }
+
+    .fret-mode-bar {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 18px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #e2e8f0;
+      text-align: center;
+    }
+
+    .answers-dock.fret-mode .fret-mode-bar.visible {
+      display: flex;
+    }
+
+    .countdown-wrap {
+      display: none;
+      width: 100%;
+      max-width: 240px;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .countdown-wrap.visible {
+      display: flex;
+    }
+
+    .countdown-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--sky);
+      font-variant-numeric: tabular-nums;
     }
 
     .progress-track {
-      flex: 1;
-      height: 7px;
+      width: 100%;
+      height: 8px;
       background: #1e293b;
       border-radius: 99px;
       overflow: hidden;
+      border: 1px solid var(--border);
     }
 
     .progress-fill {
@@ -349,42 +447,11 @@
       transition: width 0.05s linear;
     }
 
-    .timer-text {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      min-width: 36px;
-      text-align: right;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* 3. Thanh đáp án cạnh dưới (3 trái sát lề, 4 phải sát lề, nút chuyển ở giữa) */
-    .answers-dock {
-      width: 100%;
-      flex-shrink: 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .answers-left {
-      margin-right: auto;
-      display: flex;
-      gap: 10px;
-    }
-
-    .answers-right {
-      margin-left: auto;
-      display: flex;
-      gap: 10px;
-    }
-
     .note-btn {
       width: 98px;
       height: 80px;
       border-radius: 16px;
-      border: 2px solid rgba(255, 255, 255, 0.28);
+      border: 2px solid rgba(255, 255, 255, 0.3);
       color: #ffffff;
       font-size: 2.2rem;
       font-weight: 900;
@@ -393,60 +460,64 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.25);
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.42), inset 0 2px 0 rgba(255, 255, 255, 0.28);
       transition: transform 0.08s ease, filter 0.12s ease, opacity 0.15s ease, box-shadow 0.12s ease;
     }
 
     .note-btn:active:not(:disabled) {
       transform: translateY(3px) scale(0.95);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
     }
 
-    /* Màu sắc gradient rực rỡ riêng cho từng nốt */
-    .note-btn[data-note="C"] { background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%); }
-    .note-btn[data-note="D"] { background: linear-gradient(180deg, #f97316 0%, #ea580c 100%); }
-    .note-btn[data-note="E"] { background: linear-gradient(180deg, #eab308 0%, #ca8a04 100%); color: #1f1600; text-shadow: none; }
-    .note-btn[data-note="F"] { background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%); }
-    .note-btn[data-note="G"] { background: linear-gradient(180deg, #06b6d4 0%, #0891b2 100%); }
-    .note-btn[data-note="A"] { background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%); }
-    .note-btn[data-note="B"] { background: linear-gradient(180deg, #a855f7 0%, #7e22ce 100%); }
+    /* Màu sắc cầu vồng gradient rực rỡ */
+    .note-btn[data-note="C"] { background: linear-gradient(135deg, #ff5f6d 0%, #e11d48 100%); }
+    .note-btn[data-note="D"] { background: linear-gradient(135deg, #fb923c 0%, #ea580c 100%); }
+    .note-btn[data-note="E"] { background: linear-gradient(135deg, #facc15 0%, #eab308 100%); color: #1f1600; text-shadow: none; }
+    .note-btn[data-note="F"] { background: linear-gradient(135deg, #34d399 0%, #059669 100%); }
+    .note-btn[data-note="G"] { background: linear-gradient(135deg, #22d3ee 0%, #0891b2 100%); }
+    .note-btn[data-note="A"] { background: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%); }
+    .note-btn[data-note="B"] { background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%); }
 
     .note-btn:disabled {
       cursor: default;
     }
 
     .note-btn.dimmed {
-      opacity: 0.28;
-      filter: grayscale(40%);
+      opacity: 0.26;
+      filter: grayscale(42%);
     }
 
     .note-btn.correct-pick {
       border: 3px solid #ffffff;
-      box-shadow: 0 0 22px rgba(52, 211, 153, 0.9), inset 0 2px 0 rgba(255, 255, 255, 0.4);
+      box-shadow: 0 0 24px rgba(52, 211, 153, 0.95), inset 0 2px 0 rgba(255, 255, 255, 0.45);
       transform: scale(1.04);
     }
 
     .note-btn.wrong-pick {
       border: 3px solid #fecdd3;
-      box-shadow: 0 0 18px rgba(244, 63, 94, 0.9);
-      opacity: 0.9;
+      box-shadow: 0 0 20px rgba(244, 63, 94, 0.95);
+      animation: shake 0.3s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
     }
 
     .next-manual-btn {
       display: none;
-      height: 66px;
-      padding: 0 24px;
-      border-radius: 16px;
+      height: 58px;
+      padding: 0 22px;
+      border-radius: 15px;
       border: 2px solid #a7f3d0;
       background: linear-gradient(180deg, #10b981 0%, #059669 100%);
       color: #052e16;
-      font-size: 1.08rem;
+      font-size: 1.02rem;
       font-weight: 900;
       cursor: pointer;
       white-space: nowrap;
       box-shadow: 0 6px 18px rgba(16, 185, 129, 0.45);
-      transition: transform 0.08s ease;
     }
 
     .next-manual-btn.visible {
@@ -460,14 +531,55 @@
       transform: scale(0.95);
     }
 
-    /* 4. Modal Tổng kết & Lịch sử */
+    /* 4. BỐ CỤC ĐẶC BIỆT CHO iPad ĐỨNG (PORTRAIT): Cần đàn DỌC 12 ngăn */
+    @media (orientation: portrait) and (min-width: 600px) {
+      .main-grid {
+        grid-template-columns: 38fr 62fr;
+        gap: 12px;
+      }
+
+      .left-panel {
+        padding: 14px;
+      }
+
+      .right-panel {
+        padding: 10px 12px;
+      }
+
+      .fretboard-wrap {
+        padding: 8px 6px;
+      }
+
+      .feedback-box {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        padding: 10px 14px;
+      }
+
+      .feedback-main {
+        font-size: 0.96rem;
+      }
+
+      .feedback-sub {
+        font-size: 0.9rem;
+      }
+
+      .note-btn {
+        width: clamp(72px, 11vw, 94px);
+        height: 76px;
+        font-size: 2rem;
+      }
+    }
+
+    /* 5. Modal Tổng kết & Lịch sử */
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
       z-index: 9999;
       pointer-events: auto;
-      background: rgba(2, 6, 23, 0.85);
+      background: rgba(2, 6, 23, 0.86);
       backdrop-filter: blur(6px);
       align-items: center;
       justify-content: center;
@@ -489,7 +601,7 @@
       flex-direction: column;
       gap: 12px;
       overflow: hidden;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65);
     }
 
     .modal-header {
@@ -502,7 +614,7 @@
     }
 
     .modal-subtitle {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
       font-weight: 600;
       margin-top: 2px;
@@ -697,25 +809,24 @@
       margin-right: auto;
     }
 
-    /* 5. Tự động co giãn cho iPhone xoay ngang */
-    @media (max-width: 899px), (max-height: 500px) {
+    /* 6. Tự động tối ưu cho iPhone xoay ngang */
+    @media (orientation: landscape) and ((max-width: 899px) or (max-height: 500px)) {
       .app {
         padding: max(4px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(4px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
         gap: 6px;
       }
 
       .header {
-        height: 40px;
-        padding: 0 8px;
-        gap: 6px;
+        height: 38px;
+        padding: 0 7px;
+        gap: 5px;
         border-radius: 10px;
       }
 
       .brand-icon {
-        width: 26px;
-        height: 26px;
-        font-size: 16px;
-        border-radius: 7px;
+        width: 24px;
+        height: 24px;
+        font-size: 15px;
       }
 
       .brand-title {
@@ -723,107 +834,102 @@
       }
 
       .seg-btn {
-        font-size: 0.7rem;
+        font-size: 0.68rem;
         padding: 4px 7px;
-        border-radius: 6px;
       }
 
       .pill-stat {
-        font-size: 0.72rem;
-        padding: 4px 7px;
+        font-size: 0.68rem;
+        padding: 4px 6px;
       }
 
       .hdr-btn {
-        height: 30px;
-        padding: 0 8px;
-        font-size: 0.72rem;
-        border-radius: 7px;
+        height: 28px;
+        padding: 0 7px;
+        font-size: 0.68rem;
       }
 
       .main-grid {
-        gap: 8px;
+        gap: 6px;
       }
 
       .panel {
-        padding: 6px 8px;
+        padding: 5px 7px;
         border-radius: 12px;
       }
 
       .panel-meta {
-        font-size: 0.66rem;
+        font-size: 0.64rem;
       }
 
-      .replay-hint {
+      .staff-status-pill {
         font-size: 0.64rem;
         padding: 2px 6px;
       }
 
       .right-panel {
-        gap: 6px;
+        gap: 5px;
       }
 
       .fretboard-wrap {
-        padding: 2px 4px;
+        padding: 2px 3px;
         border-radius: 10px;
       }
 
       .feedback-box {
-        padding: 5px 10px;
-        border-radius: 10px;
-        gap: 4px;
+        padding: 4px 9px;
+        border-radius: 9px;
       }
 
       .feedback-main {
-        font-size: 0.9rem;
+        font-size: 0.84rem;
       }
 
       .feedback-sub {
-        font-size: 0.8rem;
+        font-size: 0.78rem;
       }
 
-      .progress-track {
-        height: 5px;
+      .answers-dock {
+        min-height: 54px;
       }
 
-      .timer-text {
-        font-size: 0.7rem;
-        min-width: 30px;
+      .answers-dock.fret-mode {
+        min-height: 38px;
+      }
+
+      .fret-mode-bar {
+        padding: 6px 12px;
+        font-size: 0.78rem;
       }
 
       .answers-left,
       .answers-right {
-        gap: 6px;
+        gap: 5px;
       }
 
       .note-btn {
         width: clamp(48px, 11vw, 76px);
         height: 54px;
-        font-size: 1.55rem;
+        font-size: 1.5rem;
         border-radius: 12px;
       }
 
       .next-manual-btn {
-        height: 46px;
+        height: 40px;
         padding: 0 12px;
-        font-size: 0.84rem;
-        border-radius: 11px;
+        font-size: 0.82rem;
+        border-radius: 10px;
       }
     }
 
-    @media (max-height: 390px) {
+    @media (orientation: landscape) and (max-height: 390px) {
       .note-btn {
         height: 46px;
-        font-size: 1.4rem;
-      }
-
-      .next-manual-btn {
-        height: 40px;
-        padding: 0 10px;
-        font-size: 0.78rem;
+        font-size: 1.35rem;
       }
     }
 
-    /* 6. Nhắc xoay ngang khi cầm dọc điện thoại */
+    /* 7. Màn hình nhắc xoay ngang CHỈ hiện trên điện thoại hẹp cầm dọc (< 600px) */
     .rotate-overlay {
       display: none;
       position: fixed;
@@ -850,18 +956,18 @@
     }
 
     .rotate-title {
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 800;
     }
 
     .rotate-sub {
       font-size: 0.95rem;
       color: var(--text-muted);
-      max-width: 280px;
+      max-width: 290px;
       line-height: 1.5;
     }
 
-    @media (orientation: portrait) and (max-width: 600px) {
+    @media (orientation: portrait) and (max-width: 599px) {
       .rotate-overlay {
         display: flex;
       }
@@ -869,15 +975,15 @@
   </style>
 </head>
 <body>
-  <!-- Màn hình nhắc xoay ngang điện thoại -->
+  <!-- Màn hình nhắc xoay ngang (chỉ cho điện thoại < 600px) -->
   <div class="rotate-overlay" role="dialog" aria-label="Xoay ngang màn hình">
     <div class="rotate-icon">📱</div>
     <div class="rotate-title">Vui lòng xoay ngang điện thoại</div>
-    <div class="rotate-sub">Ứng dụng tối ưu cho màn hình xoay ngang để hiển thị rõ khuông nhạc, cần đàn 12 ngăn và 2 cụm phím bấm màu sắc.</div>
+    <div class="rotate-sub">Ứng dụng tối ưu cho điện thoại xoay ngang và iPad (cả ngang lẫn đứng với cần đàn dọc).</div>
   </div>
 
   <div class="app">
-    <!-- Thanh trên cùng -->
+    <!-- Thanh điều khiển trên cùng -->
     <header class="header">
       <div class="header-left">
         <div class="brand">
@@ -885,69 +991,80 @@
           <div class="brand-title">Guitar Flashcard</div>
         </div>
 
-        <div class="segmented" role="group" aria-label="Bộ lọc phạm vi">
-          <button type="button" class="seg-btn active" data-filter="all">Tất cả (22)</button>
-          <button type="button" class="seg-btn" data-filter="in">Trong khuông</button>
-          <button type="button" class="seg-btn" data-filter="above">Trên khuông</button>
+        <div class="segmented" role="group" aria-label="Chế độ kiểm tra">
+          <button type="button" class="seg-btn active" data-mode="name">Tên nốt</button>
+          <button type="button" class="seg-btn" data-mode="fretboard">Bấm cần đàn</button>
         </div>
+
+        <div class="segmented" role="group" aria-label="Phạm vi nốt">
+          <button type="button" class="seg-btn active" data-filter="all">Tất cả</button>
+          <button type="button" class="seg-btn" data-filter="staff">Trong khuông</button>
+          <button type="button" class="seg-btn" data-filter="upper">Trên khuông</button>
+        </div>
+
+        <div class="pill-stat" id="question-progress">Câu <span>1 / 20</span></div>
+        <div class="pill-stat score-pill" id="score-badge">Điểm: <span>0</span></div>
       </div>
 
       <div class="header-right">
+        <button type="button" class="hdr-btn auto-on" id="auto-toggle-btn">Tự động: BẬT</button>
+
         <div class="segmented" role="group" aria-label="Tốc độ chuyển câu">
           <button type="button" class="seg-btn active" data-speed="1500">1.5s</button>
           <button type="button" class="seg-btn" data-speed="4000">4s</button>
         </div>
 
-        <button type="button" class="hdr-btn auto-on" id="auto-toggle-btn">Tự động: BẬT</button>
-        <div class="pill-stat" id="question-progress">Câu <span>1 / 20</span></div>
         <button type="button" class="hdr-btn" id="history-btn">📜 Lịch sử</button>
         <button type="button" class="hdr-btn" id="header-reset-btn">↻ Làm mới</button>
       </div>
     </header>
 
-    <!-- Khu vực chính 2 cột (28fr / 72fr) -->
+    <!-- Khu vực chính 2 cột (Ngang: 28fr/72fr | iPad Đứng: 38fr/62fr) -->
     <main class="main-grid">
-      <!-- Cột trái (28%): Khuông nhạc Khóa Sol -->
+      <!-- Cột trái: Khuông nhạc Khóa Sol -->
       <section class="panel left-panel" id="staff-panel" title="Chạm vào khuông nhạc để nghe lại (R)">
         <div class="panel-meta">
           <span>Khóa Sol</span>
-          <span id="score-mini">Điểm: 0</span>
+          <span id="range-label">E2 – E5</span>
         </div>
         <div class="staff-container">
           <svg id="staff-svg" viewBox="0 0 185 264" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="Khuông nhạc khóa Sol"></svg>
         </div>
-        <div class="replay-hint">Chạm nghe lại (R)</div>
+        <div class="staff-status-pill" id="staff-status-pill">Chạm nghe lại (R)</div>
       </section>
 
-      <!-- Cột phải (72%): Cần đàn 12 ngăn + Thông báo kết quả + Thanh tiến trình -->
+      <!-- Cột phải: Cần đàn 12 ngăn (Ngang hoặc Dọc tự động) + Phản hồi -->
       <section class="panel right-panel">
         <div class="fretboard-wrap">
           <svg id="fretboard-svg" viewBox="0 0 760 228" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="Cần đàn guitar 12 ngăn"></svg>
         </div>
 
         <div class="feedback-box" id="feedback-box">
-          <div class="feedback-header">
-            <div class="feedback-main" id="feedback-main">Đây là nốt gì?</div>
-            <div class="feedback-sub" id="feedback-sub">Chọn ký tự C – B bên dưới</div>
-          </div>
-          <div class="timer-row">
-            <div class="progress-track">
-              <div class="progress-fill" id="progress-fill"></div>
-            </div>
-            <div class="timer-text" id="timer-text">1.5s</div>
-          </div>
+          <div class="feedback-main" id="feedback-main">Hãy chọn tên nốt tương ứng...</div>
+          <div class="feedback-sub" id="feedback-sub">C – D – E – F – G – A – B</div>
         </div>
       </section>
     </main>
 
-    <!-- Thanh đáp án cạnh dưới (3 phím trái sát lề, 4 phím phải sát lề) -->
-    <footer class="answers-dock" aria-label="Chọn đáp án">
+    <!-- Thanh đáp án cạnh dưới -->
+    <footer class="answers-dock" id="answers-dock" aria-label="Chọn đáp án">
       <div class="answers-left">
         <button type="button" class="note-btn" data-note="C">C</button>
         <button type="button" class="note-btn" data-note="D">D</button>
         <button type="button" class="note-btn" data-note="E">E</button>
       </div>
-      <button type="button" class="next-manual-btn" id="next-manual-btn">Câu tiếp →</button>
+
+      <div class="center-slot">
+        <div class="fret-mode-bar" id="fret-mode-bar">Chạm chọn đủ các vị trí đúng cao độ trên cần đàn</div>
+        <div class="countdown-wrap" id="countdown-wrap">
+          <div class="countdown-label" id="timer-text">Chuyển sau 1.5s</div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <button type="button" class="next-manual-btn" id="next-manual-btn">Câu tiếp →</button>
+      </div>
+
       <div class="answers-right">
         <button type="button" class="note-btn" data-note="F">F</button>
         <button type="button" class="note-btn" data-note="G">G</button>
@@ -962,7 +1079,7 @@
     <div class="modal-card">
       <div class="modal-header">
         <div class="modal-title" id="summary-title">Hoàn thành lượt 20 câu!</div>
-        <div class="modal-subtitle" id="summary-mode">Chế độ: Tất cả (22)</div>
+        <div class="modal-subtitle" id="summary-mode">Chế độ: Tên nốt • Tất cả (E2–E5)</div>
       </div>
 
       <div class="modal-body">
@@ -982,7 +1099,7 @@
         </div>
 
         <div class="missed-box">
-          <div class="missed-label">Nốt trả lời sai / chưa kịp:</div>
+          <div class="missed-label">Nốt trả lời sai / có lần bấm nhầm:</div>
           <div class="tag-list" id="sum-missed"></div>
         </div>
       </div>
@@ -1027,7 +1144,7 @@
       const HISTORY_KEY = "guitar_flashcard_history_v1";
       const MAX_HISTORY = 30;
 
-      // Cao độ MIDI chuẩn của 6 dây đàn buông (E2-A2-D3-G3-B3-E4)
+      // Cao độ MIDI chuẩn 6 dây đàn buông: 1 (E4=64) -> 6 (E2=40)
       const OPEN_STRING_MIDI = [
         { string: 1, midi: 64 },
         { string: 2, midi: 59 },
@@ -1038,42 +1155,53 @@
       ];
 
       // 22 nốt tự nhiên từ E2 (MIDI 40) đến E5 (MIDI 76)
-      // step: số bước tính từ dòng kẻ 1 của khóa Sol (E3 = 0, B3 dòng 3 = 4, F4 dòng 5 = 8)
       const NOTES = [
-        { id: "E2", letter: "E", octave: 2, midi: 40, freq: 82.41,  step: -7, group: "below" },
-        { id: "F2", letter: "F", octave: 2, midi: 41, freq: 87.31,  step: -6, group: "below" },
-        { id: "G2", letter: "G", octave: 2, midi: 43, freq: 98.00,  step: -5, group: "below" },
-        { id: "A2", letter: "A", octave: 2, midi: 45, freq: 110.00, step: -4, group: "below" },
-        { id: "B2", letter: "B", octave: 2, midi: 47, freq: 123.47, step: -3, group: "below" },
-        { id: "C3", letter: "C", octave: 3, midi: 48, freq: 130.81, step: -2, group: "below" },
-        { id: "D3", letter: "D", octave: 3, midi: 50, freq: 146.83, step: -1, group: "below" },
-        { id: "E3", letter: "E", octave: 3, midi: 52, freq: 164.81, step: 0,  group: "in" },
-        { id: "F3", letter: "F", octave: 3, midi: 53, freq: 174.61, step: 1,  group: "in" },
-        { id: "G3", letter: "G", octave: 3, midi: 55, freq: 196.00, step: 2,  group: "in" },
-        { id: "A3", letter: "A", octave: 3, midi: 57, freq: 220.00, step: 3,  group: "in" },
-        { id: "B3", letter: "B", octave: 3, midi: 59, freq: 246.94, step: 4,  group: "in" },
-        { id: "C4", letter: "C", octave: 4, midi: 60, freq: 261.63, step: 5,  group: "in" },
-        { id: "D4", letter: "D", octave: 4, midi: 62, freq: 293.66, step: 6,  group: "in" },
-        { id: "E4", letter: "E", octave: 4, midi: 64, freq: 329.63, step: 7,  group: "above" },
-        { id: "F4", letter: "F", octave: 4, midi: 65, freq: 349.23, step: 8,  group: "above" },
-        { id: "G4", letter: "G", octave: 4, midi: 67, freq: 392.00, step: 9,  group: "above" },
-        { id: "A4", letter: "A", octave: 4, midi: 69, freq: 440.00, step: 10, group: "above" },
-        { id: "B4", letter: "B", octave: 4, midi: 71, freq: 493.88, step: 11, group: "above" },
-        { id: "C5", letter: "C", octave: 5, midi: 72, freq: 523.25, step: 12, group: "above" },
-        { id: "D5", letter: "D", octave: 5, midi: 74, freq: 587.33, step: 13, group: "above" },
-        { id: "E5", letter: "E", octave: 5, midi: 76, freq: 659.25, step: 14, group: "above" }
+        { id: "E2", letter: "E", octave: 2, midi: 40, freq: 82.41,  step: -7 },
+        { id: "F2", letter: "F", octave: 2, midi: 41, freq: 87.31,  step: -6 },
+        { id: "G2", letter: "G", octave: 2, midi: 43, freq: 98.00,  step: -5 },
+        { id: "A2", letter: "A", octave: 2, midi: 45, freq: 110.00, step: -4 },
+        { id: "B2", letter: "B", octave: 2, midi: 47, freq: 123.47, step: -3 },
+        { id: "C3", letter: "C", octave: 3, midi: 48, freq: 130.81, step: -2 },
+        { id: "D3", letter: "D", octave: 3, midi: 50, freq: 146.83, step: -1 },
+        { id: "E3", letter: "E", octave: 3, midi: 52, freq: 164.81, step: 0 },
+        { id: "F3", letter: "F", octave: 3, midi: 53, freq: 174.61, step: 1 },
+        { id: "G3", letter: "G", octave: 3, midi: 55, freq: 196.00, step: 2 },
+        { id: "A3", letter: "A", octave: 3, midi: 57, freq: 220.00, step: 3 },
+        { id: "B3", letter: "B", octave: 3, midi: 59, freq: 246.94, step: 4 },
+        { id: "C4", letter: "C", octave: 4, midi: 60, freq: 261.63, step: 5 },
+        { id: "D4", letter: "D", octave: 4, midi: 62, freq: 293.66, step: 6 },
+        { id: "E4", letter: "E", octave: 4, midi: 64, freq: 329.63, step: 7 },
+        { id: "F4", letter: "F", octave: 4, midi: 65, freq: 349.23, step: 8 },
+        { id: "G4", letter: "G", octave: 4, midi: 67, freq: 392.00, step: 9 },
+        { id: "A4", letter: "A", octave: 4, midi: 69, freq: 440.00, step: 10 },
+        { id: "B4", letter: "B", octave: 4, midi: 71, freq: 493.88, step: 11 },
+        { id: "C5", letter: "C", octave: 5, midi: 72, freq: 523.25, step: 12 },
+        { id: "D5", letter: "D", octave: 5, midi: 74, freq: 587.33, step: 13 },
+        { id: "E5", letter: "E", octave: 5, midi: 76, freq: 659.25, step: 14 }
       ];
 
+      const MODE_LABELS = {
+        name: "Tên nốt",
+        fretboard: "Bấm cần đàn"
+      };
+
       const FILTER_LABELS = {
-        all: "Tất cả (22)",
-        in: "Trong khuông",
-        above: "Trên khuông"
+        all: "Tất cả (E2–E5)",
+        staff: "Trong khuông (E3–F4)",
+        upper: "Trên khuông (G4–E5)"
       };
 
       const state = {
-        filter: "all",
+        mode: "name", // "name" | "fretboard"
+        filter: "all", // "all" | "staff" | "upper"
         bag: [],
         currentNote: null,
+        targetPositions: [],
+        foundKeys: new Set(),
+        lastHighlightList: [],
+        lastHighlightCorrect: true,
+        lastInteractive: false,
+        madeMistake: false,
         answered: false,
         autoAdvance: true,
         speedMs: 1500,
@@ -1087,7 +1215,11 @@
         remainingMs: 1500
       };
 
-      // Hàm tạo phần tử SVG chuẩn tương thích 100% Safari iOS/iPadOS
+      // Kiểm tra có đang ở chế độ iPad đứng (cần đàn dọc) hay không
+      function isVerticalFretboard() {
+        return window.innerHeight > window.innerWidth && window.innerWidth >= 600;
+      }
+
       function createSvgEl(tag, attrs = {}, textContent = null) {
         const el = document.createElementNS(SVG_NS, tag);
         for (const [key, value] of Object.entries(attrs)) {
@@ -1101,65 +1233,93 @@
 
       // Tổng hợp âm thanh guitar mộc offline bằng Web Audio API
       let audioCtx = null;
+      function ensureAudioCtx() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(function () {});
+        }
+        return audioCtx;
+      }
+
       function playGuitarTone(freq) {
         try {
-          if (!audioCtx) {
-            const Ctx = window.AudioContext || window.webkitAudioContext;
-            if (!Ctx) return;
-            audioCtx = new Ctx();
-          }
-          if (audioCtx.state === "suspended") {
-            audioCtx.resume().catch(function () {});
-          }
-          const now = audioCtx.currentTime;
-          const osc1 = audioCtx.createOscillator();
-          const osc2 = audioCtx.createOscillator();
-          const filter = audioCtx.createBiquadFilter();
-          const gain = audioCtx.createGain();
-          const mix2 = audioCtx.createGain();
+          const ctx = ensureAudioCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc1 = ctx.createOscillator();
+          const osc2 = ctx.createOscillator();
+          const filter = ctx.createBiquadFilter();
+          const gain = ctx.createGain();
+          const mix2 = ctx.createGain();
 
           osc1.type = "triangle";
           osc1.frequency.setValueAtTime(freq, now);
 
           osc2.type = "sawtooth";
           osc2.frequency.setValueAtTime(freq * 2, now);
-          mix2.gain.value = 0.22;
+          mix2.gain.value = 0.2;
 
           filter.type = "lowpass";
           filter.frequency.setValueAtTime(freq * 6, now);
           filter.frequency.exponentialRampToValueAtTime(freq * 1.35, now + 0.85);
 
           gain.gain.setValueAtTime(0.001, now);
-          gain.gain.linearRampToValueAtTime(0.28, now + 0.015);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 1.3);
+          gain.gain.linearRampToValueAtTime(0.24, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 1.25);
 
           osc1.connect(filter);
           osc2.connect(mix2);
           mix2.connect(filter);
           filter.connect(gain);
-          gain.connect(audioCtx.destination);
+          gain.connect(ctx.destination);
 
           osc1.start(now);
           osc2.start(now);
-          osc1.stop(now + 1.35);
-          osc2.stop(now + 1.35);
-        } catch (e) {
-          // Bỏ qua nếu trình duyệt chặn tự động phát âm thanh
-        }
+          osc1.stop(now + 1.3);
+          osc2.stop(now + 1.3);
+        } catch (e) {}
+      }
+
+      function playWrongThud() {
+        try {
+          const ctx = ensureAudioCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(140, now);
+          osc.frequency.exponentialRampToValueAtTime(75, now + 0.14);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.18, now + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.18);
+        } catch (e) {}
+      }
+
+      function midiToFreq(midi) {
+        return 440 * Math.pow(2, (midi - 69) / 12);
       }
 
       function getFilteredNotes() {
-        if (state.filter === "in") {
-          return NOTES.filter(n => n.group === "in");
+        if (state.filter === "staff") {
+          return NOTES.filter(n => n.step >= 0 && n.step <= 8);
         }
-        if (state.filter === "above") {
-          return NOTES.filter(n => n.group === "above");
+        if (state.filter === "upper") {
+          return NOTES.filter(n => n.step >= 9);
         }
-        return NOTES;
+        return NOTES.slice();
       }
 
       function refillBag() {
-        const pool = getFilteredNotes().slice();
+        const pool = getFilteredNotes();
         for (let i = pool.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
           const temp = pool[i];
@@ -1180,19 +1340,18 @@
         return state.bag.pop();
       }
 
-      // Tìm TẤT CẢ các vị trí đồng âm (unison) trong phạm vi ngăn 0 - 12
       function getAllUnisonPositions(midi) {
         const positions = [];
         for (const s of OPEN_STRING_MIDI) {
           const fret = midi - s.midi;
           if (fret >= 0 && fret <= 12) {
-            positions.push({ string: s.string, fret: fret });
+            positions.push({ string: s.string, fret: fret, key: `${s.string}-${fret}` });
           }
         }
         return positions;
       }
 
-      // Vẽ khuông nhạc Khóa Sol bằng document.createElementNS
+      // Vẽ khuông nhạc Khóa Sol
       function renderStaff(note, statusColor) {
         const svg = document.getElementById("staff-svg");
         if (!svg || !note) return;
@@ -1205,7 +1364,6 @@
         const noteX = 114;
         const noteY = bottomLineY - note.step * halfStep;
 
-        // 5 dòng kẻ chính
         for (let i = 0; i < 5; i++) {
           const y = bottomLineY - i * lineSpacing;
           svg.appendChild(createSvgEl("line", {
@@ -1214,7 +1372,6 @@
           }));
         }
 
-        // 2 vạch nhịp dọc
         svg.appendChild(createSvgEl("line", {
           x1: 16, y1: bottomLineY - 4 * lineSpacing, x2: 16, y2: bottomLineY,
           stroke: "#94a3b8", "stroke-width": 2
@@ -1224,14 +1381,12 @@
           stroke: "#94a3b8", "stroke-width": 2
         }));
 
-        // Khóa Sol
         svg.appendChild(createSvgEl("text", {
           x: 18, y: bottomLineY - 3,
           "font-size": 84, fill: "#e2e8f0",
           "font-family": "Georgia, 'Times New Roman', serif"
         }, "𝄞"));
 
-        // Dòng kẻ phụ dưới (tối đa 3 dòng xuống tới E2)
         if (note.step <= -2) {
           for (let s = -2; s >= note.step; s -= 2) {
             const ly = bottomLineY - s * halfStep;
@@ -1242,7 +1397,6 @@
           }
         }
 
-        // Dòng kẻ phụ trên (tối đa 3 dòng lên tới E5)
         if (note.step >= 10) {
           for (let s = 10; s <= note.step; s += 2) {
             const ly = bottomLineY - s * halfStep;
@@ -1253,7 +1407,6 @@
           }
         }
 
-        // Đuôi nốt & đầu nốt
         const stemDown = note.step >= 4;
         const stemX = stemDown ? noteX - 9.5 : noteX + 9.5;
         const stemY2 = stemDown ? noteY + 42 : noteY - 42;
@@ -1268,29 +1421,24 @@
         }));
       }
 
-      // Vẽ cần đàn guitar 12 ngăn (stringGap = 34) bằng document.createElementNS
-      function renderFretboard(highlightNote, isCorrect) {
-        const svg = document.getElementById("fretboard-svg");
-        if (!svg) return;
-        while (svg.firstChild) svg.removeChild(svg.firstChild);
-
+      // Vẽ cần đàn NGANG 12 ngăn (iPad/iPhone xoay ngang)
+      function renderHorizontalFretboard(svg, highlightList, isCorrectColor, interactiveMode) {
+        svg.setAttribute("viewBox", "0 0 760 228");
         const startX = 56;
         const nutX = startX + 34;
         const fretWidth = 54.5;
         const topY = 30;
         const stringGap = 34;
-        const stringNames = ["1 (E)", "2 (B)", "3 (G)", "4 (D)", "5 (A)", "6 (E)"];
+        const stringNames = ["E4", "B3", "G3", "D3", "A2", "E2"];
         const fretInlays = [3, 5, 7, 9, 12];
         const boardEndX = nutX + 12 * fretWidth;
         const boardBottomY = topY + 5 * stringGap;
 
-        // Mặt gỗ cần đàn
         svg.appendChild(createSvgEl("rect", {
           x: nutX, y: topY - 8, width: 12 * fretWidth, height: 5 * stringGap + 16,
           rx: 4, fill: "#1e242b", stroke: "#334155", "stroke-width": 1
         }));
 
-        // Số ngăn 0..12
         svg.appendChild(createSvgEl("text", {
           x: startX + 14, y: 17, "font-size": 13.5, "font-weight": 800,
           fill: "#cbd5e1", "text-anchor": "middle"
@@ -1304,7 +1452,6 @@
           }, String(f)));
         }
 
-        // Các phím sắt ngăn 1..12
         for (let f = 1; f <= 12; f++) {
           const fx = nutX + f * fretWidth;
           svg.appendChild(createSvgEl("line", {
@@ -1313,7 +1460,6 @@
           }));
         }
 
-        // Chấm khảm ngăn 3, 5, 7, 9 và chấm đôi ngăn 12
         fretInlays.forEach(f => {
           const cx = nutX + (f - 0.5) * fretWidth;
           if (f === 12) {
@@ -1324,18 +1470,16 @@
           }
         });
 
-        // Lược đàn
         svg.appendChild(createSvgEl("rect", {
           x: nutX - 4, y: topY - 9, width: 7, height: 5 * stringGap + 18,
           rx: 2, fill: "#e2e8f0"
         }));
 
-        // 6 dây đàn
         for (let s = 0; s < 6; s++) {
           const sy = topY + s * stringGap;
           const thickness = 1.4 + s * 0.45;
           svg.appendChild(createSvgEl("text", {
-            x: 8, y: sy + 5, "font-size": 14.5, "font-weight": 800, fill: "#e2e8f0"
+            x: 16, y: sy + 5, "font-size": 15, "font-weight": 800, fill: "#e2e8f0"
           }, stringNames[s]));
           svg.appendChild(createSvgEl("line", {
             x1: nutX - 4, y1: sy, x2: boardEndX, y2: sy,
@@ -1343,31 +1487,184 @@
           }));
         }
 
-        // Vẽ tất cả các vị trí đồng âm (unison)
-        if (highlightNote) {
-          const positions = getAllUnisonPositions(highlightNote.midi);
-          const fill = isCorrect ? "#10b981" : "#f43f5e";
-          const stroke = isCorrect ? "#a7f3d0" : "#fecdd3";
-          const textFill = isCorrect ? "#052e16" : "#ffffff";
+        if (highlightList && highlightList.length > 0 && state.currentNote) {
+          const fill = isCorrectColor ? "#10b981" : "#f43f5e";
+          const stroke = isCorrectColor ? "#a7f3d0" : "#fecdd3";
 
-          positions.forEach(pos => {
+          highlightList.forEach(pos => {
             const sy = topY + (pos.string - 1) * stringGap;
-            const cx = pos.fret === 0
-              ? startX + 14
-              : nutX + (pos.fret - 0.5) * fretWidth;
+            const cx = pos.fret === 0 ? startX + 14 : nutX + (pos.fret - 0.5) * fretWidth;
 
-            svg.appendChild(createSvgEl("circle", {
-              cx, cy: sy, r: 22.5, fill: fill, opacity: 0.3
-            }));
-            svg.appendChild(createSvgEl("circle", {
-              cx, cy: sy, r: 17, fill: fill, stroke: stroke, "stroke-width": 2.6
-            }));
+            svg.appendChild(createSvgEl("circle", { cx, cy: sy, r: 22.5, fill: fill, opacity: 0.3 }));
+            svg.appendChild(createSvgEl("circle", { cx, cy: sy, r: 17, fill: fill, stroke: stroke, "stroke-width": 2.6 }));
             svg.appendChild(createSvgEl("text", {
               x: cx, y: sy + 5.5, "font-size": 15.5, "font-weight": 900,
-              fill: textFill, "text-anchor": "middle"
-            }, highlightNote.id));
+              fill: "#ffffff", "text-anchor": "middle"
+            }, state.currentNote.id));
           });
         }
+
+        if (interactiveMode) {
+          for (let s = 1; s <= 6; s++) {
+            const sy = topY + (s - 1) * stringGap;
+            for (let f = 0; f <= 12; f++) {
+              const cx = f === 0 ? startX + 14 : nutX + (f - 0.5) * fretWidth;
+              const hit = createSvgEl("circle", {
+                cx, cy: sy, r: 19, fill: "transparent", class: "hit-target"
+              });
+              hit.addEventListener("click", function () {
+                handleFretTap(s, f, cx, sy);
+              });
+              svg.appendChild(hit);
+            }
+          }
+        }
+      }
+
+      // Vẽ cần đàn DỌC 12 ngăn (iPad xoay đứng: dây 6 E2 bên trái -> dây 1 E4 bên phải, lược đàn ở trên)
+      function renderVerticalFretboard(svg, highlightList, isCorrectColor, interactiveMode) {
+        svg.setAttribute("viewBox", "0 0 360 760");
+        const startX = 62;
+        const stringGap = 50; // 6 dây: x = 62, 112, 162, 212, 262, 312
+        const nutY = 82;
+        const fretHeight = 54; // 12 ngăn: y = 82 -> 730
+        const boardLeftX = startX - 16;
+        const boardWidth = 5 * stringGap + 32;
+        const boardBottomY = nutY + 12 * fretHeight;
+        // Thứ tự hiển thị từ trái sang phải: dây 6 (E2) -> dây 1 (E4)
+        const stringOrder = [
+          { num: 6, label: "E2", thickness: 3.6 },
+          { num: 5, label: "A2", thickness: 3.1 },
+          { num: 4, label: "D3", thickness: 2.6 },
+          { num: 3, label: "G3", thickness: 2.1 },
+          { num: 2, label: "B3", thickness: 1.7 },
+          { num: 1, label: "E4", thickness: 1.4 }
+        ];
+        const fretInlays = [3, 5, 7, 9, 12];
+
+        // Nền gỗ cần đàn dọc
+        svg.appendChild(createSvgEl("rect", {
+          x: boardLeftX, y: nutY, width: boardWidth, height: 12 * fretHeight,
+          rx: 6, fill: "#1e242b", stroke: "#334155", "stroke-width": 1.2
+        }));
+
+        // Nhãn ngăn 0 (dây buông)
+        svg.appendChild(createSvgEl("text", {
+          x: 24, y: 61, "font-size": 15, "font-weight": 800,
+          fill: "#cbd5e1", "text-anchor": "middle"
+        }, "0"));
+
+        // Phím đàn ngang 1–12 & số ngăn bên trái
+        for (let f = 1; f <= 12; f++) {
+          const fy = nutY + f * fretHeight;
+          const cy = nutY + (f - 0.5) * fretHeight;
+          svg.appendChild(createSvgEl("text", {
+            x: 24, y: cy + 5.5, "font-size": 15.5, "font-weight": 800,
+            fill: f === 12 ? "#38bdf8" : "#cbd5e1", "text-anchor": "middle"
+          }, String(f)));
+          svg.appendChild(createSvgEl("line", {
+            x1: boardLeftX, y1: fy, x2: boardLeftX + boardWidth, y2: fy,
+            stroke: "#64748b", "stroke-width": 2.2
+          }));
+        }
+
+        // Chấm tròn định vị (3, 5, 7, 9 và chấm đôi 12)
+        fretInlays.forEach(f => {
+          const cy = nutY + (f - 0.5) * fretHeight;
+          if (f === 12) {
+            svg.appendChild(createSvgEl("circle", { cx: startX + 1.5 * stringGap, cy, r: 8, fill: "#475569" }));
+            svg.appendChild(createSvgEl("circle", { cx: startX + 3.5 * stringGap, cy, r: 8, fill: "#475569" }));
+          } else {
+            svg.appendChild(createSvgEl("circle", { cx: startX + 2.5 * stringGap, cy, r: 8, fill: "#475569" }));
+          }
+        });
+
+        // Lược đàn (Nut) ở trên cùng
+        svg.appendChild(createSvgEl("rect", {
+          x: boardLeftX - 1, y: nutY - 5, width: boardWidth + 2, height: 8,
+          rx: 2, fill: "#e2e8f0"
+        }));
+
+        // 6 dây đàn dọc + nhãn tên dây trên đầu
+        stringOrder.forEach((s, idx) => {
+          const sx = startX + idx * stringGap;
+          svg.appendChild(createSvgEl("text", {
+            x: sx, y: 28, "font-size": 16, "font-weight": 800,
+            fill: "#e2e8f0", "text-anchor": "middle"
+          }, s.label));
+          svg.appendChild(createSvgEl("line", {
+            x1: sx, y1: nutY - 5, x2: sx, y2: boardBottomY,
+            stroke: "#cbd5e1", "stroke-width": s.thickness, opacity: 0.9
+          }));
+        });
+
+        // Các chấm tròn sáng báo vị trí đúng / đã tìm thấy
+        if (highlightList && highlightList.length > 0 && state.currentNote) {
+          const fill = isCorrectColor ? "#10b981" : "#f43f5e";
+          const stroke = isCorrectColor ? "#a7f3d0" : "#fecdd3";
+
+          highlightList.forEach(pos => {
+            const idx = 6 - pos.string; // dây 6 -> idx 0 (trái), dây 1 -> idx 5 (phải)
+            const sx = startX + idx * stringGap;
+            const cy = pos.fret === 0 ? 57 : nutY + (pos.fret - 0.5) * fretHeight;
+
+            svg.appendChild(createSvgEl("circle", { cx: sx, cy, r: 23, fill: fill, opacity: 0.3 }));
+            svg.appendChild(createSvgEl("circle", { cx: sx, cy, r: 17.5, fill: fill, stroke: stroke, "stroke-width": 2.6 }));
+            svg.appendChild(createSvgEl("text", {
+              x: sx, y: cy + 5.5, "font-size": 15.5, "font-weight": 900,
+              fill: "#ffffff", "text-anchor": "middle"
+            }, state.currentNote.id));
+          });
+        }
+
+        // Lớp vùng chạm vô hình cho chế độ "Bấm cần đàn"
+        if (interactiveMode) {
+          stringOrder.forEach((s, idx) => {
+            const sx = startX + idx * stringGap;
+            for (let f = 0; f <= 12; f++) {
+              const cy = f === 0 ? 57 : nutY + (f - 0.5) * fretHeight;
+              const hit = createSvgEl("circle", {
+                cx: sx, cy, r: 22, fill: "transparent", class: "hit-target"
+              });
+              hit.addEventListener("click", function () {
+                handleFretTap(s.num, f, sx, cy);
+              });
+              svg.appendChild(hit);
+            }
+          });
+        }
+      }
+
+      function renderFretboard(highlightList, isCorrectColor, interactiveMode) {
+        state.lastHighlightList = highlightList || [];
+        state.lastHighlightCorrect = isCorrectColor;
+        state.lastInteractive = interactiveMode;
+
+        const svg = document.getElementById("fretboard-svg");
+        if (!svg) return;
+        while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+        if (isVerticalFretboard()) {
+          renderVerticalFretboard(svg, highlightList, isCorrectColor, interactiveMode);
+        } else {
+          renderHorizontalFretboard(svg, highlightList, isCorrectColor, interactiveMode);
+        }
+      }
+
+      function showWrongFretFlash(cx, sy) {
+        const svg = document.getElementById("fretboard-svg");
+        if (!svg) return;
+        const ring = createSvgEl("circle", {
+          cx, cy: sy, r: 17,
+          fill: "rgba(244, 63, 94, 0.55)",
+          stroke: "#fecdd3",
+          "stroke-width": 2.5,
+          class: "wrong-flash"
+        });
+        svg.appendChild(ring);
+        setTimeout(() => {
+          if (ring.parentNode) ring.parentNode.removeChild(ring);
+        }, 460);
       }
 
       // Quản lý lịch sử localStorage
@@ -1386,9 +1683,7 @@
           const history = loadHistory();
           history.unshift(entry);
           localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(0, MAX_HISTORY)));
-        } catch (e) {
-          // Bỏ qua lỗi lưu trữ
-        }
+        } catch (e) {}
       }
 
       function renderHistoryModal() {
@@ -1414,7 +1709,7 @@
             <div class="history-item">
               <div class="history-top">
                 <span class="history-date">${dateStr}</span>
-                <span class="history-badge">${item.filterLabel}</span>
+                <span class="history-badge">${item.modeLabel || "Tên nốt"}${item.filterLabel ? " • " + item.filterLabel : ""}</span>
               </div>
               <div class="history-metrics">
                 <span style="color: var(--amber-light);">${item.score}/${item.total}</span>
@@ -1439,11 +1734,37 @@
         const text = document.getElementById("timer-text");
         const ratio = Math.max(0, Math.min(1, ms / state.speedMs));
         fill.style.width = (ratio * 100) + "%";
-        text.textContent = (Math.max(0, ms) / 1000).toFixed(1) + "s";
+        text.textContent = "Chuyển sau " + (Math.max(0, ms) / 1000).toFixed(1) + "s";
+      }
+
+      function setCenterSlot(mode) {
+        const cd = document.getElementById("countdown-wrap");
+        const nextBtn = document.getElementById("next-manual-btn");
+        const fretBar = document.getElementById("fret-mode-bar");
+
+        if (mode === "countdown") {
+          cd.classList.add("visible");
+          nextBtn.classList.remove("visible");
+          fretBar.classList.remove("visible");
+        } else if (mode === "next") {
+          cd.classList.remove("visible");
+          nextBtn.textContent = state.questionNum >= TOTAL_QUESTIONS ? "Xem kết quả →" : "Câu tiếp →";
+          nextBtn.classList.add("visible");
+          fretBar.classList.remove("visible");
+        } else if (mode === "fret-prompt") {
+          cd.classList.remove("visible");
+          nextBtn.classList.remove("visible");
+          fretBar.classList.add("visible");
+        } else {
+          cd.classList.remove("visible");
+          nextBtn.classList.remove("visible");
+          fretBar.classList.remove("visible");
+        }
       }
 
       function startAutoNextTimer(onComplete) {
         stopTimer();
+        setCenterSlot("countdown");
         state.remainingMs = state.speedMs;
         state.timerStart = performance.now();
         updateTimerUI(state.remainingMs);
@@ -1474,25 +1795,29 @@
         }
       }
 
-      function setManualNextVisible(visible) {
-        const btn = document.getElementById("next-manual-btn");
-        if (visible) {
-          btn.textContent = state.questionNum >= TOTAL_QUESTIONS ? "Xem kết quả →" : "Câu tiếp →";
-          btn.classList.add("visible");
+      function applyModeUI() {
+        const dock = document.getElementById("answers-dock");
+        if (state.mode === "fretboard") {
+          dock.classList.add("fret-mode");
         } else {
-          btn.classList.remove("visible");
+          dock.classList.remove("fret-mode");
         }
+        const rangeMap = { all: "E2 – E5", staff: "E3 – F4", upper: "G4 – E5" };
+        document.getElementById("range-label").textContent = rangeMap[state.filter] || "E2 – E5";
       }
 
       function finishSession() {
         stopTimer();
-        setManualNextVisible(false);
+        setCenterSlot("none");
         const accuracy = Math.round((state.score / TOTAL_QUESTIONS) * 100);
         const avgSec = (state.totalResponseMs / TOTAL_QUESTIONS / 1000).toFixed(1);
-        const filterLabel = FILTER_LABELS[state.filter] || "Tất cả (22)";
+        const modeLabel = MODE_LABELS[state.mode] || "Tên nốt";
+        const filterLabel = FILTER_LABELS[state.filter] || "Tất cả (E2–E5)";
 
         saveHistoryEntry({
           timestamp: Date.now(),
+          mode: state.mode,
+          modeLabel: modeLabel,
           filter: state.filter,
           filterLabel: filterLabel,
           score: state.score,
@@ -1502,7 +1827,7 @@
           missed: state.missedNotes.slice()
         });
 
-        document.getElementById("summary-mode").textContent = "Chế độ: " + filterLabel;
+        document.getElementById("summary-mode").textContent = `Chế độ: ${modeLabel} • ${filterLabel}`;
         document.getElementById("sum-score").textContent = state.score + "/" + TOTAL_QUESTIONS;
         document.getElementById("sum-acc").textContent = accuracy + "%";
         document.getElementById("sum-avg").textContent = avgSec + "s";
@@ -1519,7 +1844,7 @@
 
       function renderQuestion() {
         stopTimer();
-        setManualNextVisible(false);
+        applyModeUI();
 
         if (state.questionNum >= TOTAL_QUESTIONS) {
           finishSession();
@@ -1527,26 +1852,42 @@
         }
 
         state.answered = false;
+        state.madeMistake = false;
+        state.foundKeys = new Set();
         state.questionNum += 1;
         state.currentNote = nextFromBag();
+        state.targetPositions = getAllUnisonPositions(state.currentNote.midi);
         state.questionStartTime = performance.now();
 
         document.getElementById("question-progress").innerHTML = `Câu <span>${state.questionNum} / ${TOTAL_QUESTIONS}</span>`;
-        document.getElementById("score-mini").textContent = "Điểm: " + state.score;
+        document.getElementById("score-badge").innerHTML = `Điểm: <span>${state.score}</span>`;
 
         const fb = document.getElementById("feedback-box");
         fb.className = "feedback-box";
-        document.getElementById("feedback-main").textContent = "Đây là nốt gì?";
-        document.getElementById("feedback-sub").textContent = "Chọn ký tự C – B bên dưới";
-        updateTimerUI(state.speedMs);
+        const pill = document.getElementById("staff-status-pill");
+        pill.className = "staff-status-pill";
 
-        document.querySelectorAll(".note-btn").forEach(btn => {
-          btn.disabled = false;
-          btn.classList.remove("dimmed", "correct-pick", "wrong-pick");
-        });
+        if (state.mode === "fretboard") {
+          const totalPos = state.targetPositions.length;
+          pill.textContent = `Đã tìm: 0 / ${totalPos} vị trí`;
+          document.getElementById("feedback-main").textContent = `Tìm đủ ${totalPos} vị trí đúng cao độ trên cần đàn`;
+          document.getElementById("feedback-sub").textContent = `0 / ${totalPos} vị trí`;
+          document.getElementById("fret-mode-bar").textContent = `Chạm chọn đủ ${totalPos} vị trí trên cần đàn (ngăn 0 – 12)`;
+          setCenterSlot("fret-prompt");
+          renderFretboard([], true, true);
+        } else {
+          pill.textContent = "Chạm nghe lại (R)";
+          document.getElementById("feedback-main").textContent = "Hãy chọn tên nốt tương ứng...";
+          document.getElementById("feedback-sub").textContent = "C – D – E – F – G – A – B";
+          setCenterSlot("none");
+          document.querySelectorAll(".note-btn").forEach(btn => {
+            btn.disabled = false;
+            btn.classList.remove("dimmed", "correct-pick", "wrong-pick");
+          });
+          renderFretboard([], true, false);
+        }
 
         renderStaff(state.currentNote, "#f8fafc");
-        renderFretboard(null, true);
         playGuitarTone(state.currentNote.freq);
       }
 
@@ -1555,7 +1896,6 @@
         document.getElementById("summary-modal").classList.remove("open");
         document.getElementById("history-modal").classList.remove("open");
         document.getElementById("confirm-clear-row").classList.remove("open");
-        setManualNextVisible(false);
 
         state.bag = [];
         state.questionNum = 0;
@@ -1563,13 +1903,15 @@
         state.totalResponseMs = 0;
         state.missedNotes = [];
         state.answered = false;
+        state.madeMistake = false;
+        state.foundKeys = new Set();
 
-        document.getElementById("score-mini").textContent = "Điểm: 0";
+        document.getElementById("score-badge").innerHTML = `Điểm: <span>0</span>`;
         renderQuestion();
       }
 
-      function handleAnswer(letter) {
-        if (state.answered || !state.currentNote) return;
+      function handleNameAnswer(letter) {
+        if (state.mode !== "name" || state.answered || !state.currentNote) return;
         state.answered = true;
 
         state.totalResponseMs += performance.now() - state.questionStartTime;
@@ -1581,7 +1923,7 @@
           state.missedNotes.push(state.currentNote.id);
         }
 
-        document.getElementById("score-mini").textContent = "Điểm: " + state.score;
+        document.getElementById("score-badge").innerHTML = `Điểm: <span>${state.score}</span>`;
 
         document.querySelectorAll(".note-btn").forEach(btn => {
           const bLetter = btn.dataset.note;
@@ -1598,38 +1940,124 @@
         const fb = document.getElementById("feedback-box");
         const main = document.getElementById("feedback-main");
         const sub = document.getElementById("feedback-sub");
+        const pill = document.getElementById("staff-status-pill");
 
+        pill.textContent = `Nốt ${state.currentNote.id}`;
         if (isCorrect) {
           fb.className = "feedback-box correct";
-          main.textContent = "Chính xác! Nốt " + state.currentNote.id;
+          pill.classList.add("done");
+          main.textContent = `Chính xác! Nốt ${state.currentNote.id}`;
         } else {
           fb.className = "feedback-box wrong";
-          main.textContent = "Chưa đúng — đáp án là " + state.currentNote.id;
+          main.textContent = `Chưa đúng (${letter}) — đáp án là ${state.currentNote.id}`;
         }
 
-        const positions = getAllUnisonPositions(state.currentNote.midi);
-        const posText = positions.map(p => `D${p.string}-N${p.fret}`).join(" • ");
+        const posText = state.targetPositions.map(p => `D${p.string}-N${p.fret}`).join(" • ");
         sub.textContent = `${state.currentNote.id} • ${posText}`;
 
         renderStaff(state.currentNote, isCorrect ? "#34d399" : "#fb7185");
-        renderFretboard(state.currentNote, isCorrect);
+        renderFretboard(state.targetPositions, isCorrect, false);
         playGuitarTone(state.currentNote.freq);
 
         if (state.autoAdvance) {
-          setManualNextVisible(false);
           startAutoNextTimer(state.questionNum >= TOTAL_QUESTIONS ? finishSession : renderQuestion);
         } else {
           stopTimer();
-          document.getElementById("timer-text").textContent = "Dừng";
-          setManualNextVisible(true);
+          setCenterSlot("next");
         }
       }
 
-      // Khởi tạo toàn bộ sự kiện trong DOMContentLoaded
+      function handleFretTap(stringNum, fretNum, cx, sy) {
+        if (state.mode !== "fretboard" || state.answered || !state.currentNote) return;
+
+        const key = `${stringNum}-${fretNum}`;
+        const openObj = OPEN_STRING_MIDI.find(s => s.string === stringNum);
+        const tappedMidi = openObj.midi + fretNum;
+
+        if (tappedMidi === state.currentNote.midi) {
+          if (state.foundKeys.has(key)) {
+            playGuitarTone(midiToFreq(tappedMidi));
+            return;
+          }
+          state.foundKeys.add(key);
+          playGuitarTone(midiToFreq(tappedMidi));
+
+          const foundList = state.targetPositions.filter(p => state.foundKeys.has(p.key));
+          const totalPos = state.targetPositions.length;
+          const foundCount = foundList.length;
+
+          const pill = document.getElementById("staff-status-pill");
+          const fb = document.getElementById("feedback-box");
+          const main = document.getElementById("feedback-main");
+          const sub = document.getElementById("feedback-sub");
+
+          if (foundCount < totalPos) {
+            pill.textContent = `Đã tìm: ${foundCount} / ${totalPos} vị trí`;
+            fb.className = "feedback-box";
+            main.textContent = `Đúng D${stringNum}-N${fretNum}! Còn ${totalPos - foundCount} vị trí nữa...`;
+            sub.textContent = foundList.map(p => `D${p.string}-N${p.fret}`).join(" • ");
+            renderFretboard(foundList, true, true);
+          } else {
+            state.answered = true;
+            state.totalResponseMs += performance.now() - state.questionStartTime;
+
+            if (!state.madeMistake) {
+              state.score += 1;
+            } else if (!state.missedNotes.includes(state.currentNote.id)) {
+              state.missedNotes.push(state.currentNote.id);
+            }
+
+            document.getElementById("score-badge").innerHTML = `Điểm: <span>${state.score}</span>`;
+            pill.textContent = `Xong: ${state.currentNote.id}`;
+            pill.classList.add("done");
+
+            fb.className = "feedback-box correct";
+            main.textContent = state.madeMistake
+              ? `Hoàn thành ${state.currentNote.id} (có bấm nhầm)`
+              : `Xuất sắc! Đủ ${totalPos}/${totalPos} vị trí ${state.currentNote.id}`;
+            const posText = state.targetPositions.map(p => `D${p.string}-N${p.fret}`).join(" • ");
+            sub.textContent = `${state.currentNote.id} • ${posText}`;
+
+            renderStaff(state.currentNote, "#34d399");
+            renderFretboard(state.targetPositions, true, false);
+
+            if (state.autoAdvance) {
+              startAutoNextTimer(state.questionNum >= TOTAL_QUESTIONS ? finishSession : renderQuestion);
+            } else {
+              stopTimer();
+              setCenterSlot("next");
+            }
+          }
+        } else {
+          state.madeMistake = true;
+          playWrongThud();
+          showWrongFretFlash(cx, sy);
+          const fb = document.getElementById("feedback-box");
+          fb.className = "feedback-box wrong";
+          document.getElementById("feedback-main").textContent = `Sai rồi (D${stringNum}-N${fretNum}) — thử lại nhé!`;
+        }
+      }
+
+      // Tự vẽ lại cần đàn (ngang <-> dọc) khi xoay màn hình / thay đổi kích thước
+      function redrawForOrientation() {
+        if (state.currentNote) {
+          renderFretboard(state.lastHighlightList, state.lastHighlightCorrect, state.lastInteractive);
+        }
+      }
+
       document.addEventListener("DOMContentLoaded", function () {
         document.querySelectorAll(".note-btn").forEach(btn => {
           btn.addEventListener("click", function () {
-            handleAnswer(btn.dataset.note);
+            handleNameAnswer(btn.dataset.note);
+          });
+        });
+
+        document.querySelectorAll("[data-mode]").forEach(btn => {
+          btn.addEventListener("click", function () {
+            document.querySelectorAll("[data-mode]").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            state.mode = btn.dataset.mode;
+            startNewSession();
           });
         });
 
@@ -1647,9 +2075,7 @@
             document.querySelectorAll("[data-speed]").forEach(b => b.classList.remove("active"));
             btn.classList.add("active");
             state.speedMs = parseInt(btn.dataset.speed, 10);
-            if (!state.answered) {
-              updateTimerUI(state.speedMs);
-            } else if (state.autoAdvance) {
+            if (state.answered && state.autoAdvance) {
               startAutoNextTimer(state.questionNum >= TOTAL_QUESTIONS ? finishSession : renderQuestion);
             }
           });
@@ -1660,12 +2086,10 @@
           updateAutoToggleUI();
           if (state.answered) {
             if (state.autoAdvance) {
-              setManualNextVisible(false);
               startAutoNextTimer(state.questionNum >= TOTAL_QUESTIONS ? finishSession : renderQuestion);
             } else {
               stopTimer();
-              document.getElementById("timer-text").textContent = "Dừng";
-              setManualNextVisible(true);
+              setCenterSlot("next");
             }
           }
         });
@@ -1737,8 +2161,8 @@
             return;
           }
           const key = e.key.toUpperCase();
-          if (["C", "D", "E", "F", "G", "A", "B"].includes(key)) {
-            handleAnswer(key);
+          if (state.mode === "name" && ["C", "D", "E", "F", "G", "A", "B"].includes(key)) {
+            handleNameAnswer(key);
           } else if (key === "R" && state.currentNote) {
             playGuitarTone(state.currentNote.freq);
           } else if ((e.code === "Space" || e.code === "Enter") && state.answered && !state.autoAdvance) {
@@ -1751,7 +2175,11 @@
           }
         });
 
-        // Khởi chạy ngay lập tức
+        window.addEventListener("resize", redrawForOrientation);
+        window.addEventListener("orientationchange", function () {
+          setTimeout(redrawForOrientation, 120);
+        });
+
         updateAutoToggleUI();
         renderQuestion();
       });
