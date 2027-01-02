@@ -3,186 +3,119 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Guitar Flashcard — Tên nốt & Bấm cần đàn</title>
+  <title>Guitar Flashcard — Luyện Đọc Nốt &amp; Cần Đàn 12 Ngăn</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-dark: #0b1120;
-      --border: #334155;
-      --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --sky: #38bdf8;
-      --emerald: #10b981;
-      --emerald-light: #34d399;
-      --rose: #f43f5e;
-      --rose-light: #fb7185;
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1c2842;
+      --border: rgba(148, 163, 184, 0.22);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --green: #10b981;
+      --green-light: #34d399;
+      --red: #ef4444;
+      --red-light: #f87171;
       --amber: #f59e0b;
       --amber-light: #fbbf24;
+      --blue: #38bdf8;
+      --purple: #a78bfa;
+      --radius: 14px;
     }
 
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
       -webkit-tap-highlight-color: transparent;
       user-select: none;
     }
 
     html, body {
+      margin: 0;
+      padding: 0;
       width: 100%;
-      height: 100dvh;
+      height: 100%;
       overflow: hidden;
-      background: var(--bg);
+      background: radial-gradient(circle at top center, #17233f 0%, #0b1120 65%);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
-    .app {
-      width: 100%;
-      height: 100dvh;
+    .app-shell {
       display: flex;
       flex-direction: column;
-      padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
-      gap: 9px;
+      width: 100%;
+      height: 100dvh;
+      padding: env(safe-area-inset-top, 6px) env(safe-area-inset-right, 10px) env(safe-area-inset-bottom, 6px) env(safe-area-inset-left, 10px);
+      gap: 8px;
     }
 
-    /* 1. Thanh điều khiển trên cùng */
-    .header {
-      height: 52px;
-      flex-shrink: 0;
+    .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      background: var(--surface);
+      gap: 6px;
+      background: rgba(19, 28, 49, 0.94);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 0 12px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .header::-webkit-scrollbar {
-      display: none;
-    }
-
-    .header-left,
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 7px;
+      border-radius: 12px;
+      padding: 6px 10px;
+      flex-wrap: wrap;
       flex-shrink: 0;
     }
 
-    .brand {
+    .bar-group {
       display: flex;
       align-items: center;
-      gap: 7px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, #38bdf8, #0284c7);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #0b1120;
-      font-size: 20px;
-      font-weight: 800;
-      box-shadow: 0 4px 10px rgba(56, 189, 248, 0.35);
-    }
-
-    .brand-title {
-      font-size: 0.96rem;
-      font-weight: 800;
-      letter-spacing: -0.01em;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .segmented {
-      display: flex;
-      align-items: center;
-      gap: 2px;
-      background: var(--surface-dark);
-      padding: 3px;
-      border-radius: 10px;
+      display: inline-flex;
+      background: #0b1222;
       border: 1px solid var(--border);
-      flex-shrink: 0;
+      border-radius: 10px;
+      padding: 2px;
+      gap: 2px;
     }
 
     .seg-btn {
       border: none;
       background: transparent;
-      color: var(--text-muted);
+      color: var(--muted);
       font-size: 0.78rem;
       font-weight: 700;
-      padding: 6px 9px;
-      border-radius: 7px;
+      padding: 6px 10px;
+      border-radius: 8px;
       cursor: pointer;
       white-space: nowrap;
-      transition: background 0.15s ease, color 0.15s ease;
+      transition: all 0.15s ease;
     }
 
     .seg-btn.active {
-      background: var(--sky);
-      color: #0b1120;
-      font-weight: 800;
-    }
-
-    .pill-stat {
-      background: var(--surface-dark);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 6px 9px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: #e2e8f0;
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-      flex-shrink: 0;
-    }
-
-    .pill-stat span {
-      color: var(--sky);
-    }
-
-    .pill-stat.score-pill span {
-      color: var(--amber-light);
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(14, 165, 233, 0.35);
     }
 
     .hdr-btn {
-      height: 35px;
-      padding: 0 10px;
-      border-radius: 9px;
       border: 1px solid var(--border);
-      background: var(--surface-dark);
+      background: var(--surface-2);
       color: var(--text);
       font-size: 0.78rem;
       font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 9px;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
       white-space: nowrap;
-      flex-shrink: 0;
-      transition: transform 0.08s ease, background 0.15s ease;
+      transition: all 0.15s ease;
     }
 
-    .hdr-btn:active {
-      transform: scale(0.95);
-    }
+    .hdr-btn:active { transform: scale(0.96); }
 
     .hdr-btn.auto-on {
       border-color: rgba(16, 185, 129, 0.65);
-      background: rgba(16, 185, 129, 0.16);
-      color: var(--emerald-light);
+      background: rgba(16, 185, 129, 0.18);
+      color: var(--green-light);
     }
 
     .hdr-btn.auto-off {
@@ -191,8 +124,29 @@
       color: var(--amber-light);
     }
 
-    /* 2. Khu vực chính 2 cột (Mặc định ngang: 28fr / 72fr) */
-    .main-grid {
+    .hdr-btn.map-active {
+      border-color: #a78bfa;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.45), rgba(56, 189, 248, 0.38));
+      color: #f5f3ff;
+      box-shadow: 0 0 12px rgba(167, 139, 250, 0.45);
+    }
+
+    .pill-stat {
+      background: #0b1222;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .pill-stat span { color: var(--text); }
+    .score-pill span { color: var(--amber-light); }
+
+    /* Main Workspace: Landscape 28fr / 72fr */
+    .workspace {
       flex: 1;
       min-height: 0;
       display: grid;
@@ -200,180 +154,265 @@
       gap: 10px;
     }
 
+    .workspace.map-expanded {
+      grid-template-columns: 1fr !important;
+    }
+
+    .workspace.map-expanded .staff-panel {
+      display: none !important;
+    }
+
     .panel {
-      background: var(--surface);
+      background: rgba(19, 28, 49, 0.92);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 10px 14px;
+      border-radius: var(--radius);
       display: flex;
       flex-direction: column;
       min-height: 0;
       min-width: 0;
+      padding: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
     }
 
-    /* Cột trái: Khuông nhạc Khóa Sol */
-    .left-panel {
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-      gap: 6px;
-    }
-
-    .left-panel:active {
-      border-color: var(--sky);
-    }
-
-    .panel-meta {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      gap: 6px;
-    }
-
-    .staff-container {
-      flex: 1;
-      width: 100%;
-      min-height: 0;
+    .panel-head {
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
     }
 
-    #staff-svg {
-      width: 100%;
-      height: 100%;
-      max-height: 100%;
-      display: block;
-    }
-
-    .staff-status-pill {
-      font-size: 0.8rem;
+    .panel-title {
+      font-size: 0.85rem;
       font-weight: 800;
-      color: var(--sky);
-      text-align: center;
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #e2e8f0;
+      letter-spacing: 0.2px;
+    }
+
+    .status-pill {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
       white-space: nowrap;
     }
 
-    .staff-status-pill.done {
-      color: var(--emerald-light);
-      background: rgba(16, 185, 129, 0.14);
-      border-color: rgba(16, 185, 129, 0.4);
-    }
-
-    /* Cột phải: Cần đàn 12 ngăn + Thanh thông báo vị trí */
-    .right-panel {
-      justify-content: space-between;
+    .map-head-controls {
+      display: none;
+      align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .fretboard-wrap {
+    .workspace.map-expanded .map-head-controls {
+      display: inline-flex;
+    }
+
+    .workspace.map-expanded .fret-status-pill {
+      display: none;
+    }
+
+    .map-head-hint {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #ddd6fe;
+    }
+
+    .map-action-btn {
+      border: 1px solid rgba(167, 139, 250, 0.55);
+      background: rgba(139, 92, 246, 0.24);
+      color: #f5f3ff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .map-action-btn:active { transform: scale(0.96); }
+
+    .map-action-btn.back-btn {
+      border-color: rgba(56, 189, 248, 0.8);
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(14, 165, 233, 0.38);
+    }
+
+    .staff-wrap {
       flex: 1;
       min-height: 0;
-      width: 100%;
-      background: var(--surface-dark);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 6px 8px;
       display: flex;
       align-items: center;
       justify-content: center;
+      background: #0f172a;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 12px;
+      padding: 4px;
+      overflow: hidden;
     }
 
-    #fretboard-svg {
+    .staff-svg {
       width: 100%;
       height: 100%;
+      max-height: 300px;
       display: block;
-      touch-action: manipulation;
     }
 
-    .hit-target {
-      cursor: pointer;
-    }
-
-    .wrong-flash {
-      animation: wrongPulse 0.45s ease-out forwards;
-      pointer-events: none;
-    }
-
-    @keyframes wrongPulse {
-      0% { opacity: 1; }
-      100% { opacity: 0; }
-    }
-
-    /* Banner phản hồi */
     .feedback-box {
-      background: var(--surface-dark);
+      margin-top: 8px;
+      border-radius: 10px;
+      padding: 8px 10px;
+      background: rgba(15, 23, 42, 0.88);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
       flex-shrink: 0;
+      transition: all 0.2s ease;
     }
 
-    .feedback-main {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .feedback-sub {
-      font-size: 0.96rem;
-      font-weight: 800;
-      color: #ffffff;
-      letter-spacing: 0.01em;
-    }
-
-    .feedback-box.correct {
+    .feedback-box.ok {
       border-color: rgba(16, 185, 129, 0.75);
       background: rgba(16, 185, 129, 0.16);
     }
 
-    .feedback-box.correct .feedback-main {
-      color: var(--emerald-light);
+    .feedback-box.err {
+      border-color: rgba(239, 68, 68, 0.75);
+      background: rgba(239, 68, 68, 0.16);
     }
 
-    .feedback-box.wrong {
-      border-color: rgba(244, 63, 94, 0.75);
-      background: rgba(244, 63, 94, 0.16);
+    .feedback-main {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #f8fafc;
+      line-height: 1.25;
     }
 
-    .feedback-box.wrong .feedback-main {
-      color: var(--rose-light);
+    .feedback-sub {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
     }
 
-    /* 3. Thanh đáp án cạnh dưới */
-    .answers-dock {
-      width: 100%;
-      flex-shrink: 0;
+    .fret-wrap {
+      flex: 1;
+      min-height: 0;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      min-height: 80px;
+      justify-content: center;
+      background: linear-gradient(180deg, #1b1510 0%, #140f0b 100%);
+      border: 1px solid rgba(217, 169, 108, 0.25);
+      border-radius: 12px;
+      padding: 6px;
+      overflow: hidden;
     }
 
-    .answers-left,
-    .answers-right {
+    .fret-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .hit-target { cursor: pointer; }
+
+    @keyframes wrongPulse {
+      0% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.25); opacity: 0.7; }
+      100% { transform: scale(1); opacity: 0; }
+    }
+
+    .wrong-flash {
+      animation: wrongPulse 0.42s ease-out forwards;
+      transform-box: fill-box;
+      transform-origin: center;
+      pointer-events: none;
+    }
+
+    .answers-dock {
       display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 10px;
+      flex-shrink: 0;
+      min-height: 76px;
+    }
+
+    .answers-dock.map-hidden {
+      display: none !important;
+    }
+
+    .answers-left, .answers-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       flex-shrink: 0;
     }
 
-    .answers-dock.fret-mode {
-      min-height: 52px;
+    .note-btn {
+      width: 82px;
+      height: 68px;
+      border: 2px solid rgba(255, 255, 255, 0.26);
+      border-radius: 14px;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       justify-content: center;
+      line-height: 1;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.32), inset 0 2px 0 rgba(255, 255, 255, 0.3);
+      transition: transform 0.1s ease, filter 0.15s ease, opacity 0.15s ease;
+    }
+
+    .note-btn small {
+      font-size: 0.68rem;
+      font-weight: 700;
+      opacity: 0.92;
+      margin-top: 3px;
+    }
+
+    .note-btn:active { transform: translateY(2px) scale(0.96); }
+    .note-btn:disabled { opacity: 0.45; cursor: default; }
+    .note-btn.correct { outline: 3px solid #ffffff; filter: brightness(1.18); opacity: 1 !important; }
+    .note-btn.wrong { filter: grayscale(0.55) brightness(0.75); }
+
+    .note-btn[data-note="C"] { background: linear-gradient(145deg, #fb7185, #e11d48); }
+    .note-btn[data-note="D"] { background: linear-gradient(145deg, #fb923c, #ea580c); }
+    .note-btn[data-note="E"] { background: linear-gradient(145deg, #fbbf24, #d97706); color: #1f1300; text-shadow: none; }
+    .note-btn[data-note="F"] { background: linear-gradient(145deg, #4ade80, #16a34a); color: #052e16; text-shadow: none; }
+    .note-btn[data-note="G"] { background: linear-gradient(145deg, #2dd4bf, #0d9488); }
+    .note-btn[data-note="A"] { background: linear-gradient(145deg, #60a5fa, #2563eb); }
+    .note-btn[data-note="B"] { background: linear-gradient(145deg, #c084fc, #7c3aed); }
+
+    .center-slot {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .fret-mode-bar {
+      display: none;
+      width: 100%;
+      text-align: center;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #e0f2fe;
     }
 
     .answers-dock.fret-mode .answers-left,
@@ -381,619 +420,294 @@
       display: none;
     }
 
-    .center-slot {
-      flex: 1;
-      min-width: 90px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      padding: 0 6px;
-    }
-
-    .fret-mode-bar {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 18px;
-      font-size: 0.94rem;
-      font-weight: 800;
-      color: #e2e8f0;
-      text-align: center;
-    }
-
-    .answers-dock.fret-mode .fret-mode-bar.visible {
-      display: flex;
+    .answers-dock.fret-mode .fret-mode-bar {
+      display: block;
     }
 
     .countdown-wrap {
       display: none;
       width: 100%;
-      max-width: 240px;
+      max-width: 280px;
       flex-direction: column;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
     }
 
-    .countdown-wrap.visible {
-      display: flex;
-    }
+    .countdown-wrap.visible { display: flex; }
 
     .countdown-label {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
-      color: var(--sky);
-      font-variant-numeric: tabular-nums;
+      color: var(--amber-light);
     }
 
-    .progress-track {
+    .countdown-track {
       width: 100%;
-      height: 8px;
-      background: #1e293b;
-      border-radius: 99px;
+      height: 6px;
+      background: rgba(148, 163, 184, 0.2);
+      border-radius: 999px;
       overflow: hidden;
-      border: 1px solid var(--border);
     }
 
-    .progress-fill {
+    .countdown-fill {
       width: 100%;
       height: 100%;
-      background: linear-gradient(90deg, var(--sky), var(--emerald));
-      border-radius: 99px;
-      transition: width 0.05s linear;
-    }
-
-    .note-btn {
-      width: 98px;
-      height: 80px;
-      border-radius: 16px;
-      border: 2px solid rgba(255, 255, 255, 0.3);
-      color: #ffffff;
-      font-size: 2.2rem;
-      font-weight: 900;
-      line-height: 1;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.42), inset 0 2px 0 rgba(255, 255, 255, 0.28);
-      transition: transform 0.08s ease, filter 0.12s ease, opacity 0.15s ease, box-shadow 0.12s ease;
-    }
-
-    .note-btn:active:not(:disabled) {
-      transform: translateY(3px) scale(0.95);
-    }
-
-    /* Màu sắc cầu vồng gradient rực rỡ */
-    .note-btn[data-note="C"] { background: linear-gradient(135deg, #ff5f6d 0%, #e11d48 100%); }
-    .note-btn[data-note="D"] { background: linear-gradient(135deg, #fb923c 0%, #ea580c 100%); }
-    .note-btn[data-note="E"] { background: linear-gradient(135deg, #facc15 0%, #eab308 100%); color: #1f1600; text-shadow: none; }
-    .note-btn[data-note="F"] { background: linear-gradient(135deg, #34d399 0%, #059669 100%); }
-    .note-btn[data-note="G"] { background: linear-gradient(135deg, #22d3ee 0%, #0891b2 100%); }
-    .note-btn[data-note="A"] { background: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%); }
-    .note-btn[data-note="B"] { background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%); }
-
-    .note-btn:disabled {
-      cursor: default;
-    }
-
-    .note-btn.dimmed {
-      opacity: 0.26;
-      filter: grayscale(42%);
-    }
-
-    .note-btn.correct-pick {
-      border: 3px solid #ffffff;
-      box-shadow: 0 0 24px rgba(52, 211, 153, 0.95), inset 0 2px 0 rgba(255, 255, 255, 0.45);
-      transform: scale(1.04);
-    }
-
-    .note-btn.wrong-pick {
-      border: 3px solid #fecdd3;
-      box-shadow: 0 0 20px rgba(244, 63, 94, 0.95);
-      animation: shake 0.3s ease;
-    }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-5px); }
-      75% { transform: translateX(5px); }
+      background: linear-gradient(90deg, #10b981, #fbbf24);
+      transform-origin: left center;
+      transition: transform 0.08s linear;
     }
 
     .next-manual-btn {
       display: none;
-      height: 58px;
-      padding: 0 22px;
-      border-radius: 15px;
-      border: 2px solid #a7f3d0;
-      background: linear-gradient(180deg, #10b981 0%, #059669 100%);
-      color: #052e16;
-      font-size: 1.02rem;
+      border: none;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      font-size: 0.95rem;
       font-weight: 900;
+      padding: 12px 22px;
+      border-radius: 12px;
       cursor: pointer;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
       white-space: nowrap;
-      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.45);
     }
 
-    .next-manual-btn.visible {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
+    .next-manual-btn.visible { display: inline-flex; align-items: center; gap: 6px; }
+    .next-manual-btn:active { transform: scale(0.96); }
 
-    .next-manual-btn:active {
-      transform: scale(0.95);
-    }
-
-    /* 4. BỐ CỤC ĐẶC BIỆT CHO iPad ĐỨNG (PORTRAIT): Cần đàn DỌC 12 ngăn */
-    @media (orientation: portrait) and (min-width: 600px) {
-      .main-grid {
-        grid-template-columns: 38fr 62fr;
-        gap: 12px;
-      }
-
-      .left-panel {
-        padding: 14px;
-      }
-
-      .right-panel {
-        padding: 10px 12px;
-      }
-
-      .fretboard-wrap {
-        padding: 8px 6px;
-      }
-
-      .feedback-box {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 4px;
-        padding: 10px 14px;
-      }
-
-      .feedback-main {
-        font-size: 0.96rem;
-      }
-
-      .feedback-sub {
-        font-size: 0.9rem;
-      }
-
-      .note-btn {
-        width: clamp(72px, 11vw, 94px);
-        height: 76px;
-        font-size: 2rem;
-      }
-    }
-
-    /* 5. Modal Tổng kết & Lịch sử */
     .modal-backdrop {
-      display: none;
       position: fixed;
       inset: 0;
       z-index: 9999;
-      pointer-events: auto;
-      background: rgba(2, 6, 23, 0.86);
-      backdrop-filter: blur(6px);
+      display: none;
       align-items: center;
       justify-content: center;
-      padding: 12px;
+      background: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(4px);
+      padding: 14px;
+      pointer-events: auto;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-card {
-      width: min(560px, 100%);
+      width: 100%;
+      max-width: 520px;
       max-height: 90dvh;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 16px 20px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      background: #131c31;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 18px;
       overflow: hidden;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
 
     .modal-header {
+      padding: 14px 18px;
+      background: rgba(15, 23, 42, 0.85);
+      border-bottom: 1px solid var(--border);
       flex-shrink: 0;
     }
 
     .modal-title {
-      font-size: 1.25rem;
-      font-weight: 800;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #f8fafc;
     }
 
     .modal-subtitle {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      font-weight: 600;
+      font-size: 0.8rem;
+      color: var(--muted);
       margin-top: 2px;
+      font-weight: 600;
     }
 
     .modal-body {
+      padding: 14px 18px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       flex: 1;
       min-height: 0;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      padding-right: 4px;
     }
 
     .summary-stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
+      margin-bottom: 14px;
     }
 
     .stat-card {
-      background: var(--surface-dark);
+      background: #0b1222;
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 10px;
+      border-radius: 12px;
+      padding: 10px;
       text-align: center;
     }
 
     .stat-value {
-      font-size: 1.55rem;
+      font-size: 1.35rem;
       font-weight: 900;
-      font-variant-numeric: tabular-nums;
     }
 
     .stat-label {
-      font-size: 0.78rem;
-      color: var(--text-muted);
+      font-size: 0.72rem;
+      color: var(--muted);
       font-weight: 700;
       margin-top: 2px;
     }
 
-    .missed-box {
-      background: var(--surface-dark);
+    .missed-list {
+      background: #0b1222;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px 12px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+
+    .history-list {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-    }
-
-    .missed-label {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .tag-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .note-tag {
-      background: rgba(244, 63, 94, 0.16);
-      border: 1px solid rgba(244, 63, 94, 0.45);
-      color: var(--rose-light);
-      font-size: 0.8rem;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 7px;
-    }
-
-    .note-tag.perfect {
-      background: rgba(16, 185, 129, 0.16);
-      border-color: rgba(16, 185, 129, 0.45);
-      color: var(--emerald-light);
+      gap: 8px;
     }
 
     .history-item {
-      background: var(--surface-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #0b1222;
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .history-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .history-date {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .history-badge {
-      font-size: 0.76rem;
-      font-weight: 800;
-      color: var(--sky);
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 2px 8px;
-      border-radius: 99px;
-    }
-
-    .history-metrics {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      font-size: 0.92rem;
-      font-weight: 800;
-    }
-
-    .history-empty {
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      padding: 24px 12px;
-      line-height: 1.5;
-    }
-
-    .confirm-clear-row {
-      display: none;
-      flex-shrink: 0;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: rgba(244, 63, 94, 0.14);
-      border: 1px solid rgba(244, 63, 94, 0.45);
       border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--rose-light);
+      padding: 10px 12px;
+      font-size: 0.82rem;
     }
 
-    .confirm-clear-row.open {
-      display: flex;
+    .history-score {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--amber-light);
     }
+
+    .inline-confirm {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #fecaca;
+    }
+
+    .inline-confirm.open { display: flex; }
 
     .modal-actions {
-      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 10px;
-      flex-wrap: wrap;
-      padding-top: 8px;
+      gap: 8px;
+      padding: 12px 18px;
+      background: rgba(15, 23, 42, 0.88);
       border-top: 1px solid var(--border);
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary, .btn-secondary, .btn-danger {
+      border: none;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 10px 14px;
+      cursor: pointer;
     }
 
     .btn-primary {
-      background: linear-gradient(180deg, #10b981 0%, #059669 100%);
-      border: 1px solid var(--emerald-light);
-      color: #052e16;
-      font-size: 0.92rem;
-      font-weight: 800;
-      padding: 10px 18px;
-      border-radius: 11px;
-      cursor: pointer;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: #ffffff;
     }
 
     .btn-secondary {
-      background: var(--surface-dark);
+      background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
-      font-size: 0.9rem;
-      font-weight: 700;
-      padding: 10px 16px;
-      border-radius: 11px;
-      cursor: pointer;
     }
 
     .btn-danger {
-      background: rgba(244, 63, 94, 0.16);
-      border: 1px solid rgba(244, 63, 94, 0.45);
-      color: var(--rose-light);
-      font-size: 0.88rem;
-      font-weight: 700;
-      padding: 10px 14px;
-      border-radius: 11px;
-      cursor: pointer;
-      margin-right: auto;
+      background: rgba(239, 68, 68, 0.22);
+      border: 1px solid rgba(239, 68, 68, 0.6);
+      color: #fca5a5;
     }
 
-    /* 6. Tự động tối ưu cho iPhone xoay ngang */
-    @media (orientation: landscape) and ((max-width: 899px) or (max-height: 500px)) {
-      .app {
-        padding: max(4px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(4px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
-        gap: 6px;
-      }
+    @media (max-height: 460px) and (orientation: landscape) {
+      .app-shell { gap: 4px; padding: 4px 8px; }
+      .top-bar { padding: 4px 8px; gap: 4px; }
+      .seg-btn, .hdr-btn, .pill-stat { font-size: 0.7rem; padding: 4px 7px; }
+      .panel { padding: 6px; }
+      .feedback-box { margin-top: 4px; padding: 5px 8px; }
+      .feedback-main { font-size: 0.78rem; }
+      .note-btn { width: 58px; height: 50px; font-size: 1.2rem; border-radius: 10px; }
+      .note-btn small { display: none; }
+      .answers-dock { min-height: 54px; }
+      .fret-mode-bar { padding: 6px 10px; font-size: 0.78rem; }
+      .next-manual-btn { padding: 8px 14px; font-size: 0.82rem; }
+    }
 
-      .header {
-        height: 38px;
-        padding: 0 7px;
-        gap: 5px;
-        border-radius: 10px;
+    /* iPad Portrait: 38fr left (Staff) / 62fr right (Vertical 12-fret neck) */
+    @media (orientation: portrait) and (min-width: 600px) {
+      .workspace {
+        grid-template-columns: 38fr 62fr;
+        gap: 12px;
       }
-
-      .brand-icon {
-        width: 24px;
-        height: 24px;
-        font-size: 15px;
-      }
-
-      .brand-title {
-        display: none;
-      }
-
-      .seg-btn {
-        font-size: 0.68rem;
-        padding: 4px 7px;
-      }
-
-      .pill-stat {
-        font-size: 0.68rem;
-        padding: 4px 6px;
-      }
-
-      .hdr-btn {
-        height: 28px;
-        padding: 0 7px;
-        font-size: 0.68rem;
-      }
-
-      .main-grid {
-        gap: 6px;
-      }
-
-      .panel {
-        padding: 5px 7px;
-        border-radius: 12px;
-      }
-
-      .panel-meta {
-        font-size: 0.64rem;
-      }
-
-      .staff-status-pill {
-        font-size: 0.64rem;
-        padding: 2px 6px;
-      }
-
-      .right-panel {
-        gap: 5px;
-      }
-
-      .fretboard-wrap {
-        padding: 2px 3px;
-        border-radius: 10px;
-      }
-
-      .feedback-box {
-        padding: 4px 9px;
-        border-radius: 9px;
-      }
-
-      .feedback-main {
-        font-size: 0.84rem;
-      }
-
-      .feedback-sub {
-        font-size: 0.78rem;
-      }
-
-      .answers-dock {
-        min-height: 54px;
-      }
-
-      .answers-dock.fret-mode {
-        min-height: 38px;
-      }
-
-      .fret-mode-bar {
-        padding: 6px 12px;
-        font-size: 0.78rem;
-      }
-
-      .answers-left,
-      .answers-right {
-        gap: 5px;
-      }
-
       .note-btn {
-        width: clamp(48px, 11vw, 76px);
-        height: 54px;
-        font-size: 1.5rem;
-        border-radius: 12px;
-      }
-
-      .next-manual-btn {
-        height: 40px;
-        padding: 0 12px;
-        font-size: 0.82rem;
-        border-radius: 10px;
+        width: 78px;
+        height: 70px;
       }
     }
 
-    @media (orientation: landscape) and (max-height: 390px) {
-      .note-btn {
-        height: 46px;
-        font-size: 1.35rem;
-      }
-    }
-
-    /* 7. Màn hình nhắc xoay ngang CHỈ hiện trên điện thoại hẹp cầm dọc (< 600px) */
     .rotate-overlay {
       display: none;
       position: fixed;
       inset: 0;
       z-index: 10000;
-      background: rgba(11, 17, 32, 0.97);
-      backdrop-filter: blur(8px);
+      background: #0b1120;
+      color: #f8fafc;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 16px;
       text-align: center;
       padding: 24px;
-    }
-
-    .rotate-icon {
-      font-size: 56px;
-      animation: tilt 1.8s ease-in-out infinite;
-    }
-
-    @keyframes tilt {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(-90deg); }
-    }
-
-    .rotate-title {
-      font-size: 1.3rem;
-      font-weight: 800;
-    }
-
-    .rotate-sub {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      max-width: 290px;
-      line-height: 1.5;
+      gap: 12px;
     }
 
     @media (orientation: portrait) and (max-width: 599px) {
-      .rotate-overlay {
-        display: flex;
-      }
+      .rotate-overlay { display: flex; }
+      .app-shell { display: none; }
     }
   </style>
 </head>
 <body>
-  <!-- Màn hình nhắc xoay ngang (chỉ cho điện thoại < 600px) -->
-  <div class="rotate-overlay" role="dialog" aria-label="Xoay ngang màn hình">
-    <div class="rotate-icon">📱</div>
-    <div class="rotate-title">Vui lòng xoay ngang điện thoại</div>
-    <div class="rotate-sub">Ứng dụng tối ưu cho điện thoại xoay ngang và iPad (cả ngang lẫn đứng với cần đàn dọc).</div>
+  <div class="rotate-overlay">
+    <div style="font-size: 3rem;">📱↔️</div>
+    <h2 style="margin: 0; font-size: 1.25rem;">Vui lòng xoay ngang điện thoại</h2>
+    <p style="margin: 0; color: #94a3b8; font-size: 0.9rem;">
+      Xoay ngang màn hình để hiển thị khuông nhạc Khóa Sol và cần đàn 12 ngăn rộng rãi nhất.
+    </p>
   </div>
 
-  <div class="app">
-    <!-- Thanh điều khiển trên cùng -->
-    <header class="header">
-      <div class="header-left">
-        <div class="brand">
-          <div class="brand-icon">𝄞</div>
-          <div class="brand-title">Guitar Flashcard</div>
-        </div>
-
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="bar-group">
         <div class="segmented" role="group" aria-label="Chế độ kiểm tra">
-          <button type="button" class="seg-btn active" data-mode="name">Tên nốt</button>
-          <button type="button" class="seg-btn" data-mode="fretboard">Bấm cần đàn</button>
+          <button type="button" class="seg-btn active" data-mode="fretboard">Bấm cần đàn</button>
+          <button type="button" class="seg-btn" data-mode="name">Tên nốt</button>
         </div>
 
         <div class="segmented" role="group" aria-label="Phạm vi nốt">
@@ -1002,135 +716,134 @@
           <button type="button" class="seg-btn" data-filter="upper">Trên khuông</button>
         </div>
 
-        <div class="pill-stat" id="question-progress">Câu <span>1 / 20</span></div>
-        <div class="pill-stat score-pill" id="score-badge">Điểm: <span>0</span></div>
+        <button type="button" class="hdr-btn" id="map-toggle-btn">🗺️ Bản đồ</button>
       </div>
 
-      <div class="header-right">
+      <div class="bar-group">
         <button type="button" class="hdr-btn auto-on" id="auto-toggle-btn">Tự động: BẬT</button>
-
         <div class="segmented" role="group" aria-label="Tốc độ chuyển câu">
-          <button type="button" class="seg-btn active" data-speed="1500">1.5s</button>
-          <button type="button" class="seg-btn" data-speed="4000">4s</button>
+          <button type="button" class="seg-btn active" data-delay="1500">1.5s</button>
+          <button type="button" class="seg-btn" data-delay="4000">4s</button>
         </div>
-
-        <button type="button" class="hdr-btn" id="history-btn">📜 Lịch sử</button>
+        <div class="pill-stat" id="question-progress">Câu <span>1 / 10</span></div>
+        <div class="pill-stat score-pill" id="score-badge">Điểm: <span>0</span></div>
         <button type="button" class="hdr-btn" id="header-reset-btn">↻ Làm mới</button>
+        <button type="button" class="hdr-btn" id="history-btn">Lịch sử</button>
       </div>
     </header>
 
-    <!-- Khu vực chính 2 cột (Ngang: 28fr/72fr | iPad Đứng: 38fr/62fr) -->
-    <main class="main-grid">
-      <!-- Cột trái: Khuông nhạc Khóa Sol -->
-      <section class="panel left-panel" id="staff-panel" title="Chạm vào khuông nhạc để nghe lại (R)">
-        <div class="panel-meta">
-          <span>Khóa Sol</span>
-          <span id="range-label">E2 – E5</span>
+    <main class="workspace" id="workspace">
+      <section class="panel staff-panel" id="staff-panel">
+        <div class="panel-head">
+          <span class="panel-title">Khuông nhạc Khóa Sol</span>
+          <span class="status-pill" id="staff-status-pill">E2 – E5</span>
         </div>
-        <div class="staff-container">
-          <svg id="staff-svg" viewBox="0 0 185 264" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="Khuông nhạc khóa Sol"></svg>
+        <div class="staff-wrap">
+          <svg id="staff-svg" class="staff-svg" viewBox="0 0 260 220" preserveAspectRatio="xMidYMid meet"></svg>
         </div>
-        <div class="staff-status-pill" id="staff-status-pill">Chạm nghe lại (R)</div>
+        <div class="feedback-box" id="feedback-box">
+          <div class="feedback-main" id="feedback-main">Tìm đủ các vị trí đúng trên cần đàn</div>
+          <div class="feedback-sub" id="feedback-sub">Đã tìm: 0 / 1 vị trí</div>
+        </div>
       </section>
 
-      <!-- Cột phải: Cần đàn 12 ngăn (Ngang hoặc Dọc tự động) + Phản hồi -->
-      <section class="panel right-panel">
-        <div class="fretboard-wrap">
-          <svg id="fretboard-svg" viewBox="0 0 760 228" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-label="Cần đàn guitar 12 ngăn"></svg>
+      <section class="panel fret-panel" id="fret-panel">
+        <div class="panel-head">
+          <span class="panel-title" id="fret-panel-title">Cần đàn Guitar 12 ngăn</span>
+          <span class="status-pill fret-status-pill" id="fret-status-pill">Đã tìm: 0 / 1</span>
+          <div class="map-head-controls" id="map-head-controls">
+            <div class="segmented" role="group" aria-label="Chế độ tô sáng bản đồ">
+              <button type="button" class="seg-btn active" data-map-match="unison">Cùng quãng</button>
+              <button type="button" class="seg-btn" data-map-match="letter">Cùng tên nốt</button>
+            </div>
+            <span class="map-head-hint" id="map-head-hint">Chạm nốt để nghe &amp; tô sáng cùng quãng</span>
+            <button type="button" class="map-action-btn" id="map-head-clear-btn" style="display:none;">Bỏ chọn</button>
+            <button type="button" class="map-action-btn back-btn" id="map-back-btn">← Quay lại làm bài</button>
+          </div>
         </div>
-
-        <div class="feedback-box" id="feedback-box">
-          <div class="feedback-main" id="feedback-main">Hãy chọn tên nốt tương ứng...</div>
-          <div class="feedback-sub" id="feedback-sub">C – D – E – F – G – A – B</div>
+        <div class="fret-wrap">
+          <svg id="fretboard-svg" class="fret-svg" preserveAspectRatio="xMidYMid meet"></svg>
         </div>
       </section>
     </main>
 
-    <!-- Thanh đáp án cạnh dưới -->
-    <footer class="answers-dock" id="answers-dock" aria-label="Chọn đáp án">
+    <footer class="answers-dock fret-mode" id="answers-dock">
       <div class="answers-left">
-        <button type="button" class="note-btn" data-note="C">C</button>
-        <button type="button" class="note-btn" data-note="D">D</button>
-        <button type="button" class="note-btn" data-note="E">E</button>
+        <button type="button" class="note-btn" data-note="C">C<small>Đô</small></button>
+        <button type="button" class="note-btn" data-note="D">D<small>Rê</small></button>
+        <button type="button" class="note-btn" data-note="E">E<small>Mi</small></button>
       </div>
 
       <div class="center-slot">
         <div class="fret-mode-bar" id="fret-mode-bar">Chạm chọn đủ các vị trí đúng cao độ trên cần đàn</div>
         <div class="countdown-wrap" id="countdown-wrap">
           <div class="countdown-label" id="timer-text">Chuyển sau 1.5s</div>
-          <div class="progress-track">
-            <div class="progress-fill" id="progress-fill"></div>
+          <div class="countdown-track">
+            <div class="countdown-fill" id="countdown-fill"></div>
           </div>
         </div>
         <button type="button" class="next-manual-btn" id="next-manual-btn">Câu tiếp →</button>
       </div>
 
       <div class="answers-right">
-        <button type="button" class="note-btn" data-note="F">F</button>
-        <button type="button" class="note-btn" data-note="G">G</button>
-        <button type="button" class="note-btn" data-note="A">A</button>
-        <button type="button" class="note-btn" data-note="B">B</button>
+        <button type="button" class="note-btn" data-note="F">F<small>Pha</small></button>
+        <button type="button" class="note-btn" data-note="G">G<small>Sol</small></button>
+        <button type="button" class="note-btn" data-note="A">A<small>La</small></button>
+        <button type="button" class="note-btn" data-note="B">B<small>Si</small></button>
       </div>
     </footer>
   </div>
 
-  <!-- Modal Tổng kết sau 20 câu -->
+  <!-- Modal Tổng kết -->
   <div class="modal-backdrop" id="summary-modal" role="dialog" aria-modal="true" aria-labelledby="summary-title">
     <div class="modal-card">
       <div class="modal-header">
-        <div class="modal-title" id="summary-title">Hoàn thành lượt 20 câu!</div>
-        <div class="modal-subtitle" id="summary-mode">Chế độ: Tên nốt • Tất cả (E2–E5)</div>
+        <div class="modal-title" id="summary-title">Hoàn thành lượt 10 câu!</div>
+        <div class="modal-subtitle" id="summary-mode">Chế độ: Bấm cần đàn • Tất cả (E2–E5)</div>
       </div>
-
       <div class="modal-body">
         <div class="summary-stats">
           <div class="stat-card">
-            <div class="stat-value" id="sum-score" style="color: var(--amber-light);">0/20</div>
+            <div class="stat-value" id="sum-score" style="color: var(--amber-light);">0 / 10</div>
             <div class="stat-label">Điểm số</div>
           </div>
           <div class="stat-card">
-            <div class="stat-value" id="sum-acc" style="color: var(--emerald-light);">0%</div>
+            <div class="stat-value" id="sum-acc" style="color: var(--green-light);">0%</div>
             <div class="stat-label">Chính xác</div>
           </div>
           <div class="stat-card">
-            <div class="stat-value" id="sum-avg" style="color: var(--sky);">0.0s</div>
-            <div class="stat-label">TB / câu</div>
+            <div class="stat-value" id="sum-time" style="color: var(--blue);">0s</div>
+            <div class="stat-label">Thời gian</div>
           </div>
         </div>
-
-        <div class="missed-box">
-          <div class="missed-label">Nốt trả lời sai / có lần bấm nhầm:</div>
-          <div class="tag-list" id="sum-missed"></div>
-        </div>
+        <div class="missed-list" id="sum-missed">Xuất sắc! Bạn trả lời đúng cả 10 câu.</div>
       </div>
-
       <div class="modal-actions">
         <button type="button" class="btn-secondary" id="summary-history-btn">Xem lịch sử</button>
-        <button type="button" class="btn-primary" id="restart-btn">Làm lượt mới (20 câu)</button>
+        <button type="button" class="btn-primary" id="restart-btn">Làm lượt mới (10 câu)</button>
       </div>
     </div>
   </div>
 
-  <!-- Modal Lịch sử luyện tập -->
+  <!-- Modal Lịch sử -->
   <div class="modal-backdrop" id="history-modal" role="dialog" aria-modal="true" aria-labelledby="history-title">
     <div class="modal-card">
       <div class="modal-header">
         <div class="modal-title" id="history-title">Lịch sử luyện tập</div>
-        <div class="modal-subtitle">Lưu tối đa 30 lượt gần nhất trên thiết bị này</div>
+        <div class="modal-subtitle">Lưu tự động trên thiết bị (tối đa 30 lượt gần nhất)</div>
       </div>
-
-      <div class="modal-body" id="history-list"></div>
-
-      <div class="confirm-clear-row" id="confirm-clear-row">
-        <span>Xóa toàn bộ lịch sử?</span>
-        <div style="display: flex; gap: 6px;">
-          <button type="button" class="btn-secondary" id="cancel-clear-btn" style="padding: 5px 10px; font-size: 0.8rem;">Hủy</button>
-          <button type="button" class="btn-danger" id="confirm-clear-btn" style="padding: 5px 10px; font-size: 0.8rem; margin-right: 0;">Xác nhận xóa</button>
+      <div class="modal-body">
+        <div class="inline-confirm" id="clear-confirm-box">
+          <span>Xóa toàn bộ lịch sử?</span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn-secondary" id="cancel-clear-btn" style="padding:5px 10px;">Hủy</button>
+            <button type="button" class="btn-danger" id="confirm-clear-btn" style="padding:5px 10px;">Xóa</button>
+          </div>
         </div>
+        <div class="history-list" id="history-list"></div>
       </div>
-
       <div class="modal-actions">
-        <button type="button" class="btn-danger" id="clear-history-btn">Xóa lịch sử</button>
+        <button type="button" class="btn-danger" id="ask-clear-btn">Xóa lịch sử</button>
         <button type="button" class="btn-secondary" id="close-history-btn">Đóng</button>
         <button type="button" class="btn-primary" id="history-restart-btn">Bắt đầu lượt mới</button>
       </div>
@@ -1140,918 +853,986 @@
   <script>
     (function () {
       const SVG_NS = "http://www.w3.org/2000/svg";
-      const TOTAL_QUESTIONS = 20;
+      const TOTAL_QUESTIONS = 10;
       const HISTORY_KEY = "guitar_flashcard_history_v1";
       const MAX_HISTORY = 30;
 
-      // Cao độ MIDI chuẩn 6 dây đàn buông: 1 (E4=64) -> 6 (E2=40)
-      const OPEN_STRING_MIDI = [
-        { string: 1, midi: 64 },
-        { string: 2, midi: 59 },
-        { string: 3, midi: 55 },
-        { string: 4, midi: 50 },
-        { string: 5, midi: 45 },
-        { string: 6, midi: 40 }
-      ];
-
-      // 22 nốt tự nhiên từ E2 (MIDI 40) đến E5 (MIDI 76)
+      // 22 nốt tự nhiên từ E2 đến E5
       const NOTES = [
-        { id: "E2", letter: "E", octave: 2, midi: 40, freq: 82.41,  step: -7 },
-        { id: "F2", letter: "F", octave: 2, midi: 41, freq: 87.31,  step: -6 },
-        { id: "G2", letter: "G", octave: 2, midi: 43, freq: 98.00,  step: -5 },
-        { id: "A2", letter: "A", octave: 2, midi: 45, freq: 110.00, step: -4 },
-        { id: "B2", letter: "B", octave: 2, midi: 47, freq: 123.47, step: -3 },
-        { id: "C3", letter: "C", octave: 3, midi: 48, freq: 130.81, step: -2 },
-        { id: "D3", letter: "D", octave: 3, midi: 50, freq: 146.83, step: -1 },
-        { id: "E3", letter: "E", octave: 3, midi: 52, freq: 164.81, step: 0 },
-        { id: "F3", letter: "F", octave: 3, midi: 53, freq: 174.61, step: 1 },
-        { id: "G3", letter: "G", octave: 3, midi: 55, freq: 196.00, step: 2 },
-        { id: "A3", letter: "A", octave: 3, midi: 57, freq: 220.00, step: 3 },
-        { id: "B3", letter: "B", octave: 3, midi: 59, freq: 246.94, step: 4 },
-        { id: "C4", letter: "C", octave: 4, midi: 60, freq: 261.63, step: 5 },
-        { id: "D4", letter: "D", octave: 4, midi: 62, freq: 293.66, step: 6 },
-        { id: "E4", letter: "E", octave: 4, midi: 64, freq: 329.63, step: 7 },
-        { id: "F4", letter: "F", octave: 4, midi: 65, freq: 349.23, step: 8 },
-        { id: "G4", letter: "G", octave: 4, midi: 67, freq: 392.00, step: 9 },
-        { id: "A4", letter: "A", octave: 4, midi: 69, freq: 440.00, step: 10 },
-        { id: "B4", letter: "B", octave: 4, midi: 71, freq: 493.88, step: 11 },
-        { id: "C5", letter: "C", octave: 5, midi: 72, freq: 523.25, step: 12 },
-        { id: "D5", letter: "D", octave: 5, midi: 74, freq: 587.33, step: 13 },
-        { id: "E5", letter: "E", octave: 5, midi: 76, freq: 659.25, step: 14 }
+        { id: "E2", letter: "E", octave: 2, midi: 40, freq: 82.41, step: -7, group: "low" },
+        { id: "F2", letter: "F", octave: 2, midi: 41, freq: 87.31, step: -6, group: "low" },
+        { id: "G2", letter: "G", octave: 2, midi: 43, freq: 98.00, step: -5, group: "low" },
+        { id: "A2", letter: "A", octave: 2, midi: 45, freq: 110.00, step: -4, group: "low" },
+        { id: "B2", letter: "B", octave: 2, midi: 47, freq: 123.47, step: -3, group: "low" },
+        { id: "C3", letter: "C", octave: 3, midi: 48, freq: 130.81, step: -2, group: "low" },
+        { id: "D3", letter: "D", octave: 3, midi: 50, freq: 146.83, step: -1, group: "low" },
+        { id: "E3", letter: "E", octave: 3, midi: 52, freq: 164.81, step: 0, group: "staff" },
+        { id: "F3", letter: "F", octave: 3, midi: 53, freq: 174.61, step: 1, group: "staff" },
+        { id: "G3", letter: "G", octave: 3, midi: 55, freq: 196.00, step: 2, group: "staff" },
+        { id: "A3", letter: "A", octave: 3, midi: 57, freq: 220.00, step: 3, group: "staff" },
+        { id: "B3", letter: "B", octave: 3, midi: 59, freq: 246.94, step: 4, group: "staff" },
+        { id: "C4", letter: "C", octave: 4, midi: 60, freq: 261.63, step: 5, group: "staff" },
+        { id: "D4", letter: "D", octave: 4, midi: 62, freq: 293.66, step: 6, group: "staff" },
+        { id: "E4", letter: "E", octave: 4, midi: 64, freq: 329.63, step: 7, group: "staff" },
+        { id: "F4", letter: "F", octave: 4, midi: 65, freq: 349.23, step: 8, group: "staff" },
+        { id: "G4", letter: "G", octave: 4, midi: 67, freq: 392.00, step: 9, group: "upper" },
+        { id: "A4", letter: "A", octave: 4, midi: 69, freq: 440.00, step: 10, group: "upper" },
+        { id: "B4", letter: "B", octave: 4, midi: 71, freq: 493.88, step: 11, group: "upper" },
+        { id: "C5", letter: "C", octave: 5, midi: 72, freq: 523.25, step: 12, group: "upper" },
+        { id: "D5", letter: "D", octave: 5, midi: 74, freq: 587.33, step: 13, group: "upper" },
+        { id: "E5", letter: "E", octave: 5, midi: 76, freq: 659.25, step: 14, group: "upper" }
       ];
 
-      const MODE_LABELS = {
-        name: "Tên nốt",
-        fretboard: "Bấm cần đàn"
+      // Màu riêng cho từng cao độ chính xác (đồng âm = cùng màu)
+      const NOTE_COLOR_MAP = {
+        E2: { fill: "#7f1d1d", stroke: "#fca5a5" },
+        F2: { fill: "#9a3412", stroke: "#fdba74" },
+        G2: { fill: "#713f12", stroke: "#fde047" },
+        A2: { fill: "#14532d", stroke: "#86efac" },
+        B2: { fill: "#164e63", stroke: "#67e8f9" },
+        C3: { fill: "#1e3a8a", stroke: "#93c5fd" },
+        D3: { fill: "#4c1d95", stroke: "#c4b5fd" },
+        E3: { fill: "#e11d48", stroke: "#fda4af" },
+        F3: { fill: "#ea580c", stroke: "#fed7aa" },
+        G3: { fill: "#ca8a04", stroke: "#fef08a" },
+        A3: { fill: "#16a34a", stroke: "#bbf7d0" },
+        B3: { fill: "#0891b2", stroke: "#a5f3fc" },
+        C4: { fill: "#2563eb", stroke: "#bfdbfe" },
+        D4: { fill: "#7c3aed", stroke: "#ddd6fe" },
+        E4: { fill: "#f43f5e", stroke: "#fecdd3" },
+        F4: { fill: "#fb923c", stroke: "#ffedd5" },
+        G4: { fill: "#facc15", stroke: "#fef9c3", text: "#111827" },
+        A4: { fill: "#34d399", stroke: "#d1fae5", text: "#052e16" },
+        B4: { fill: "#22d3ee", stroke: "#cffafe", text: "#083344" },
+        C5: { fill: "#60a5fa", stroke: "#dbeafe", text: "#0f172a" },
+        D5: { fill: "#a78bfa", stroke: "#ede9fe", text: "#1e1b4b" },
+        E5: { fill: "#f472b6", stroke: "#fce7f3", text: "#4a044e" }
       };
 
-      const FILTER_LABELS = {
-        all: "Tất cả (E2–E5)",
-        staff: "Trong khuông (E3–F4)",
-        upper: "Trên khuông (G4–E5)"
+      const OPEN_STRING_MIDI = [
+        { string: 1, midi: 64 }, // E4
+        { string: 2, midi: 59 }, // B3
+        { string: 3, midi: 55 }, // G3
+        { string: 4, midi: 50 }, // D3
+        { string: 5, midi: 45 }, // A2
+        { string: 6, midi: 40 }  // E2
+      ];
+
+      // 6 dây Guitar — 1 nét liền sắc nét, KHÔNG dùng filter/feDropShadow/bóng mờ
+      const REALISTIC_STRINGS = {
+        1: { label: "①", color: "#f8fafc", width: 1.2 },
+        2: { label: "②", color: "#e2e8f0", width: 1.8 },
+        3: { label: "③", color: "#cbd5e1", width: 2.5 },
+        4: { label: "④", color: "#e8c276", width: 3.4 },
+        5: { label: "⑤", color: "#dfb05c", width: 4.4 },
+        6: { label: "⑥", color: "#d4a045", width: 5.5 }
       };
 
       const state = {
-        mode: "name", // "name" | "fretboard"
-        filter: "all", // "all" | "staff" | "upper"
+        mode: "fretboard", // Mặc định: Bấm cần đàn
+        mapMode: false,
+        mapMatchMode: "unison", // "unison" (cùng quãng) | "letter" (cùng tên nốt)
+        mapSelectedNoteId: null,
+        filter: "all",
+        autoAdvance: true,
+        delayMs: 1500,
         bag: [],
+        questionIndex: 0,
+        score: 0,
+        answered: false,
+        hadMistakeOnCurrent: false,
         currentNote: null,
         targetPositions: [],
         foundKeys: new Set(),
-        lastHighlightList: [],
-        lastHighlightCorrect: true,
-        lastInteractive: false,
-        madeMistake: false,
-        answered: false,
-        autoAdvance: true,
-        speedMs: 1500,
-        questionNum: 0,
-        score: 0,
-        totalResponseMs: 0,
         missedNotes: [],
-        questionStartTime: 0,
+        sessionStartTs: Date.now(),
         timerId: null,
-        timerStart: 0,
-        remainingMs: 1500
+        timerInterval: null,
+        wrongFlash: null
       };
 
-      // Kiểm tra có đang ở chế độ iPad đứng (cần đàn dọc) hay không
-      function isVerticalFretboard() {
-        return window.innerHeight > window.innerWidth && window.innerWidth >= 600;
-      }
+      let audioCtx = null;
 
-      function createSvgEl(tag, attrs = {}, textContent = null) {
+      function createSvgEl(tag, attrs, text) {
         const el = document.createElementNS(SVG_NS, tag);
-        for (const [key, value] of Object.entries(attrs)) {
-          el.setAttribute(key, String(value));
+        if (attrs) {
+          for (const [k, v] of Object.entries(attrs)) {
+            el.setAttribute(k, String(v));
+          }
         }
-        if (textContent !== null) {
-          el.textContent = textContent;
-        }
+        if (text !== undefined) el.textContent = text;
         return el;
       }
 
-      // Tổng hợp âm thanh guitar mộc offline bằng Web Audio API
-      let audioCtx = null;
-      function ensureAudioCtx() {
-        if (!audioCtx) {
-          const Ctx = window.AudioContext || window.webkitAudioContext;
-          if (!Ctx) return null;
-          audioCtx = new Ctx();
+      function isIpadPortrait() {
+        return window.matchMedia("(orientation: portrait) and (min-width: 600px)").matches;
+      }
+
+      function stopTimer() {
+        if (state.timerId) {
+          clearTimeout(state.timerId);
+          state.timerId = null;
         }
-        if (audioCtx.state === "suspended") {
-          audioCtx.resume().catch(function () {});
+        if (state.timerInterval) {
+          clearInterval(state.timerInterval);
+          state.timerInterval = null;
         }
-        return audioCtx;
+        const cw = document.getElementById("countdown-wrap");
+        if (cw) cw.classList.remove("visible");
       }
 
       function playGuitarTone(freq) {
         try {
-          const ctx = ensureAudioCtx();
-          if (!ctx) return;
-          const now = ctx.currentTime;
-          const osc1 = ctx.createOscillator();
-          const osc2 = ctx.createOscillator();
-          const filter = ctx.createBiquadFilter();
-          const gain = ctx.createGain();
-          const mix2 = ctx.createGain();
+          if (!audioCtx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            audioCtx = new AC();
+          }
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const now = audioCtx.currentTime;
+
+          const osc1 = audioCtx.createOscillator();
+          const osc2 = audioCtx.createOscillator();
+          const filter = audioCtx.createBiquadFilter();
+          const gain = audioCtx.createGain();
+          const g2 = audioCtx.createGain();
 
           osc1.type = "triangle";
+          osc2.type = "sine";
           osc1.frequency.setValueAtTime(freq, now);
-
-          osc2.type = "sawtooth";
           osc2.frequency.setValueAtTime(freq * 2, now);
-          mix2.gain.value = 0.2;
 
           filter.type = "lowpass";
-          filter.frequency.setValueAtTime(freq * 6, now);
-          filter.frequency.exponentialRampToValueAtTime(freq * 1.35, now + 0.85);
+          filter.frequency.setValueAtTime(Math.min(2800, freq * 6), now);
+          filter.frequency.exponentialRampToValueAtTime(Math.max(300, freq * 1.6), now + 1.1);
 
-          gain.gain.setValueAtTime(0.001, now);
-          gain.gain.linearRampToValueAtTime(0.24, now + 0.015);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 1.25);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.32, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.4);
 
+          g2.gain.value = 0.25;
           osc1.connect(filter);
-          osc2.connect(mix2);
-          mix2.connect(filter);
+          osc2.connect(g2);
+          g2.connect(filter);
           filter.connect(gain);
-          gain.connect(ctx.destination);
+          gain.connect(audioCtx.destination);
 
           osc1.start(now);
           osc2.start(now);
-          osc1.stop(now + 1.3);
-          osc2.stop(now + 1.3);
+          osc1.stop(now + 1.45);
+          osc2.stop(now + 1.45);
         } catch (e) {}
       }
 
-      function playWrongThud() {
+      function playWrongBuzz() {
         try {
-          const ctx = ensureAudioCtx();
-          if (!ctx) return;
-          const now = ctx.currentTime;
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(140, now);
-          osc.frequency.exponentialRampToValueAtTime(75, now + 0.14);
-          gain.gain.setValueAtTime(0.001, now);
-          gain.gain.linearRampToValueAtTime(0.18, now + 0.01);
+          if (!audioCtx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            audioCtx = new AC();
+          }
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(145, now);
+          osc.frequency.linearRampToValueAtTime(115, now + 0.14);
+          gain.gain.setValueAtTime(0.11, now);
           gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
           osc.connect(gain);
-          gain.connect(ctx.destination);
+          gain.connect(audioCtx.destination);
           osc.start(now);
           osc.stop(now + 0.18);
         } catch (e) {}
       }
 
-      function midiToFreq(midi) {
-        return 440 * Math.pow(2, (midi - 69) / 12);
-      }
-
       function getFilteredNotes() {
-        if (state.filter === "staff") {
-          return NOTES.filter(n => n.step >= 0 && n.step <= 8);
-        }
-        if (state.filter === "upper") {
-          return NOTES.filter(n => n.step >= 9);
-        }
-        return NOTES.slice();
+        if (state.filter === "staff") return NOTES.filter(n => n.group === "staff");
+        if (state.filter === "upper") return NOTES.filter(n => n.group === "upper");
+        return NOTES;
       }
 
-      function refillBag() {
-        const pool = getFilteredNotes();
-        for (let i = pool.length - 1; i > 0; i--) {
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
-          const temp = pool[i];
-          pool[i] = pool[j];
-          pool[j] = temp;
+          [a[i], a[j]] = [a[j], a[i]];
         }
-        if (state.currentNote && pool.length > 1 && pool[0].id === state.currentNote.id) {
-          const last = pool.length - 1;
-          const temp = pool[0];
-          pool[0] = pool[last];
-          pool[last] = temp;
-        }
-        state.bag = pool;
+        return a;
       }
 
-      function nextFromBag() {
-        if (state.bag.length === 0) refillBag();
-        return state.bag.pop();
+      function drawNextNoteFromBag() {
+        if (state.bag.length === 0) {
+          state.bag = shuffle(getFilteredNotes());
+        }
+        const next = state.bag.pop();
+        if (state.currentNote && next.id === state.currentNote.id && state.bag.length > 0) {
+          const alt = state.bag.pop();
+          state.bag.unshift(next);
+          return alt;
+        }
+        return next;
       }
 
       function getAllUnisonPositions(midi) {
-        const positions = [];
+        const list = [];
         for (const s of OPEN_STRING_MIDI) {
           const fret = midi - s.midi;
           if (fret >= 0 && fret <= 12) {
-            positions.push({ string: s.string, fret: fret, key: `${s.string}-${fret}` });
+            list.push({ string: s.string, fret, key: `${s.string}-${fret}` });
           }
         }
-        return positions;
+        return list;
       }
 
-      // Vẽ khuông nhạc Khóa Sol
-      function renderStaff(note, statusColor) {
+      function getAllLetterPositions(letter) {
+        const list = [];
+        for (const s of OPEN_STRING_MIDI) {
+          for (let f = 0; f <= 12; f++) {
+            const midi = s.midi + f;
+            const noteObj = NOTES.find(n => n.midi === midi);
+            if (noteObj && noteObj.letter === letter) {
+              list.push({ string: s.string, fret: f, key: `${s.string}-${f}`, noteId: noteObj.id });
+            }
+          }
+        }
+        return list;
+      }
+
+      function isMapNoteSelected(noteObj) {
+        if (!state.mapSelectedNoteId) return false;
+        if (state.mapMatchMode === "letter") {
+          const selectedObj = NOTES.find(n => n.id === state.mapSelectedNoteId);
+          return !!selectedObj && noteObj.letter === selectedObj.letter;
+        }
+        return noteObj.id === state.mapSelectedNoteId;
+      }
+
+      function renderStaff(note, noteColor) {
         const svg = document.getElementById("staff-svg");
         if (!svg || !note) return;
-        while (svg.firstChild) svg.removeChild(svg.firstChild);
+        svg.innerHTML = "";
 
-        const color = statusColor || "#f8fafc";
-        const lineSpacing = 14;
-        const halfStep = lineSpacing / 2;
-        const bottomLineY = 158;
-        const noteX = 114;
-        const noteY = bottomLineY - note.step * halfStep;
+        const staffLeft = 22;
+        const staffRight = 238;
+        const bottomLineY = 144;
+        const lineGap = 14;
+        const stepY = lineGap / 2;
 
         for (let i = 0; i < 5; i++) {
-          const y = bottomLineY - i * lineSpacing;
+          const y = bottomLineY - i * lineGap;
           svg.appendChild(createSvgEl("line", {
-            x1: 16, y1: y, x2: 170, y2: y,
-            stroke: "#64748b", "stroke-width": 1.6
+            x1: staffLeft, y1: y, x2: staffRight, y2: y,
+            stroke: "#94a3b8", "stroke-width": 1.6
           }));
         }
 
-        svg.appendChild(createSvgEl("line", {
-          x1: 16, y1: bottomLineY - 4 * lineSpacing, x2: 16, y2: bottomLineY,
-          stroke: "#94a3b8", "stroke-width": 2
-        }));
-        svg.appendChild(createSvgEl("line", {
-          x1: 170, y1: bottomLineY - 4 * lineSpacing, x2: 170, y2: bottomLineY,
-          stroke: "#94a3b8", "stroke-width": 2
-        }));
-
         svg.appendChild(createSvgEl("text", {
-          x: 18, y: bottomLineY - 3,
-          "font-size": 84, fill: "#e2e8f0",
+          x: 30, y: bottomLineY - 2,
+          "font-size": 84,
+          fill: "#e2e8f0",
           "font-family": "Georgia, 'Times New Roman', serif"
         }, "𝄞"));
 
-        if (note.step <= -2) {
-          for (let s = -2; s >= note.step; s -= 2) {
-            const ly = bottomLineY - s * halfStep;
-            svg.appendChild(createSvgEl("line", {
-              x1: noteX - 18, y1: ly, x2: noteX + 18, y2: ly,
-              stroke: "#cbd5e1", "stroke-width": 1.8
-            }));
-          }
+        const noteX = 152;
+        const noteY = bottomLineY - note.step * stepY;
+
+        for (let s = -2; s >= note.step; s -= 2) {
+          const ly = bottomLineY - s * stepY;
+          svg.appendChild(createSvgEl("line", {
+            x1: noteX - 24, y1: ly, x2: noteX + 24, y2: ly,
+            stroke: "#cbd5e1", "stroke-width": 2
+          }));
         }
 
-        if (note.step >= 10) {
-          for (let s = 10; s <= note.step; s += 2) {
-            const ly = bottomLineY - s * halfStep;
-            svg.appendChild(createSvgEl("line", {
-              x1: noteX - 18, y1: ly, x2: noteX + 18, y2: ly,
-              stroke: "#cbd5e1", "stroke-width": 1.8
-            }));
-          }
+        for (let s = 10; s <= note.step; s += 2) {
+          const ly = bottomLineY - s * stepY;
+          svg.appendChild(createSvgEl("line", {
+            x1: noteX - 24, y1: ly, x2: noteX + 24, y2: ly,
+            stroke: "#cbd5e1", "stroke-width": 2
+          }));
         }
 
-        const stemDown = note.step >= 4;
-        const stemX = stemDown ? noteX - 9.5 : noteX + 9.5;
-        const stemY2 = stemDown ? noteY + 42 : noteY - 42;
-        svg.appendChild(createSvgEl("line", {
-          x1: stemX, y1: noteY, x2: stemX, y2: stemY2,
-          stroke: color, "stroke-width": 2.4, "stroke-linecap": "round"
-        }));
+        const fillColor = noteColor || "#f8fafc";
         svg.appendChild(createSvgEl("ellipse", {
-          cx: noteX, cy: noteY, rx: 10.8, ry: 7.6,
-          transform: `rotate(-18 ${noteX} ${noteY})`,
-          fill: color
+          cx: noteX, cy: noteY, rx: 11.5, ry: 8.5,
+          fill: fillColor, stroke: "#0f172a", "stroke-width": 1.4,
+          transform: `rotate(-18 ${noteX} ${noteY})`
         }));
+
+        if (note.step < 4) {
+          svg.appendChild(createSvgEl("line", {
+            x1: noteX + 10.5, y1: noteY, x2: noteX + 10.5, y2: noteY - 40,
+            stroke: fillColor, "stroke-width": 2.4
+          }));
+        } else {
+          svg.appendChild(createSvgEl("line", {
+            x1: noteX - 10.5, y1: noteY, x2: noteX - 10.5, y2: noteY + 40,
+            stroke: fillColor, "stroke-width": 2.4
+          }));
+        }
       }
 
-      // Vẽ cần đàn NGANG 12 ngăn (iPad/iPhone xoay ngang)
-      function renderHorizontalFretboard(svg, highlightList, isCorrectColor, interactiveMode) {
-        svg.setAttribute("viewBox", "0 0 760 228");
-        const startX = 56;
-        const nutX = startX + 34;
-        const fretWidth = 54.5;
-        const topY = 30;
+      function renderFretboard(highlightList, showLabels, interactive) {
+        const svg = document.getElementById("fretboard-svg");
+        if (!svg) return;
+        svg.innerHTML = "";
+        if (isIpadPortrait()) {
+          renderFretboardVertical(svg, highlightList, showLabels, interactive);
+        } else {
+          renderFretboardHorizontal(svg, highlightList, showLabels, interactive);
+        }
+      }
+
+      function renderFretboardHorizontal(svg, highlightList, showLabels, interactive) {
+        svg.setAttribute("viewBox", "0 0 920 275");
+        const startX = 52;
+        const nutX = 92;
+        const boardEndX = 900;
+        const boardWidth = boardEndX - nutX;
+        const fretWidth = boardWidth / 12;
+        const topY = 42;
         const stringGap = 34;
-        const stringNames = ["E4", "B3", "G3", "D3", "A2", "E2"];
-        const fretInlays = [3, 5, 7, 9, 12];
-        const boardEndX = nutX + 12 * fretWidth;
         const boardBottomY = topY + 5 * stringGap;
 
+        // Mặt gỗ cần đàn
         svg.appendChild(createSvgEl("rect", {
-          x: nutX, y: topY - 8, width: 12 * fretWidth, height: 5 * stringGap + 16,
-          rx: 4, fill: "#1e242b", stroke: "#334155", "stroke-width": 1
+          x: nutX, y: topY - 12, width: boardWidth, height: 5 * stringGap + 24,
+          rx: 6, fill: "#2d1f16", stroke: "#5c4033", "stroke-width": 1.5
         }));
 
-        svg.appendChild(createSvgEl("text", {
-          x: startX + 14, y: 17, "font-size": 13.5, "font-weight": 800,
-          fill: "#cbd5e1", "text-anchor": "middle"
-        }, "0"));
+        // Lược đàn (Nut)
+        svg.appendChild(createSvgEl("rect", {
+          x: nutX - 8, y: topY - 12, width: 8, height: 5 * stringGap + 24,
+          rx: 2, fill: "#e7d8c9"
+        }));
 
+        // Vạch phím & số ngăn 1–12
         for (let f = 1; f <= 12; f++) {
-          const cx = nutX + (f - 0.5) * fretWidth;
+          const x = nutX + f * fretWidth;
+          svg.appendChild(createSvgEl("line", {
+            x1: x, y1: topY - 12, x2: x, y2: boardBottomY + 12,
+            stroke: "#9ca3af", "stroke-width": f === 12 ? 3.5 : 2
+          }));
           svg.appendChild(createSvgEl("text", {
-            x: cx, y: 17, "font-size": 13.5, "font-weight": 800,
-            fill: f === 12 ? "#38bdf8" : "#cbd5e1", "text-anchor": "middle"
+            x: nutX + (f - 0.5) * fretWidth, y: boardBottomY + 38,
+            "font-size": 16.5, "font-weight": 900,
+            fill: "#f1f5f9", "text-anchor": "middle"
           }, String(f)));
         }
 
-        for (let f = 1; f <= 12; f++) {
-          const fx = nutX + f * fretWidth;
+        // Chấm định vị ngăn 3, 5, 7, 9, 12
+        const midY = topY + 2.5 * stringGap;
+        [3, 5, 7, 9].forEach(f => {
+          svg.appendChild(createSvgEl("circle", {
+            cx: nutX + (f - 0.5) * fretWidth, cy: midY, r: 7,
+            fill: "rgba(255, 248, 231, 0.25)"
+          }));
+        });
+        const dot12X = nutX + 11.5 * fretWidth;
+        svg.appendChild(createSvgEl("circle", { cx: dot12X, cy: topY + 1 * stringGap, r: 7, fill: "rgba(255, 248, 231, 0.25)" }));
+        svg.appendChild(createSvgEl("circle", { cx: dot12X, cy: topY + 4 * stringGap, r: 7, fill: "rgba(255, 248, 231, 0.25)" }));
+
+        // Số ngăn 0 (dây buông)
+        svg.appendChild(createSvgEl("text", {
+          x: startX + 14, y: boardBottomY + 38,
+          "font-size": 16.5, "font-weight": 900,
+          fill: "#cbd5e1", "text-anchor": "middle"
+        }, "0"));
+
+        // Thứ tự ngang từ TRÊN xuống DƯỚI: ① (1.2px, #f8fafc) -> ⑥ (5.5px, #d4a045)
+        for (let idx = 0; idx < 6; idx++) {
+          const stringNum = idx + 1;
+          const sy = topY + idx * stringGap;
+          const cfg = REALISTIC_STRINGS[stringNum];
+
+          svg.appendChild(createSvgEl("text", {
+            x: 10, y: sy + 7.5, "font-size": 23, "font-weight": 900,
+            fill: cfg.color
+          }, cfg.label));
+
           svg.appendChild(createSvgEl("line", {
-            x1: fx, y1: topY - 8, x2: fx, y2: boardBottomY + 8,
-            stroke: "#64748b", "stroke-width": 2
+            x1: nutX - 4, y1: sy, x2: boardEndX, y2: sy,
+            stroke: cfg.color, "stroke-width": cfg.width
           }));
         }
 
-        fretInlays.forEach(f => {
-          const cx = nutX + (f - 0.5) * fretWidth;
-          if (f === 12) {
-            svg.appendChild(createSvgEl("circle", { cx, cy: topY + 1.5 * stringGap, r: 7, fill: "#475569" }));
-            svg.appendChild(createSvgEl("circle", { cx, cy: topY + 3.5 * stringGap, r: 7, fill: "#475569" }));
-          } else {
-            svg.appendChild(createSvgEl("circle", { cx, cy: topY + 2.5 * stringGap, r: 7, fill: "#475569" }));
+        if (state.mapMode) {
+          for (let s = 1; s <= 6; s++) {
+            const sy = topY + (s - 1) * stringGap;
+            const openObj = OPEN_STRING_MIDI.find(o => o.string === s);
+            for (let f = 0; f <= 12; f++) {
+              const midi = openObj.midi + f;
+              const noteObj = NOTES.find(n => n.midi === midi);
+              if (!noteObj) continue;
+              const cx = f === 0 ? startX + 14 : nutX + (f - 0.5) * fretWidth;
+              const c = NOTE_COLOR_MAP[noteObj.id] || { fill: "#38bdf8", stroke: "#e0f2fe" };
+              const isSelected = isMapNoteSelected(noteObj);
+              const isDimmed = state.mapSelectedNoteId && !isSelected;
+
+              const g = createSvgEl("g", { class: "hit-target", opacity: isDimmed ? 0.2 : 1 });
+              if (isSelected) {
+                g.appendChild(createSvgEl("circle", { cx, cy: sy, r: 21, fill: c.fill, opacity: 0.42 }));
+              }
+              g.appendChild(createSvgEl("circle", {
+                cx, cy: sy, r: isSelected ? 17 : 14.5,
+                fill: c.fill, stroke: isSelected ? "#ffffff" : c.stroke,
+                "stroke-width": isSelected ? 2.8 : 2
+              }));
+              g.appendChild(createSvgEl("text", {
+                x: cx, y: sy + 4.8, "font-size": isSelected ? 13 : 11.8, "font-weight": 900,
+                fill: c.text || "#ffffff", "text-anchor": "middle"
+              }, noteObj.id));
+              g.addEventListener("click", function () { handleMapNoteTap(noteObj); });
+              svg.appendChild(g);
+            }
           }
-        });
-
-        svg.appendChild(createSvgEl("rect", {
-          x: nutX - 4, y: topY - 9, width: 7, height: 5 * stringGap + 18,
-          rx: 2, fill: "#e2e8f0"
-        }));
-
-        for (let s = 0; s < 6; s++) {
-          const sy = topY + s * stringGap;
-          const thickness = 1.4 + s * 0.45;
-          svg.appendChild(createSvgEl("text", {
-            x: 16, y: sy + 5, "font-size": 15, "font-weight": 800, fill: "#e2e8f0"
-          }, stringNames[s]));
-          svg.appendChild(createSvgEl("line", {
-            x1: nutX - 4, y1: sy, x2: boardEndX, y2: sy,
-            stroke: "#cbd5e1", "stroke-width": thickness, opacity: 0.9
-          }));
+          return;
         }
 
         if (highlightList && highlightList.length > 0 && state.currentNote) {
-          const fill = isCorrectColor ? "#10b981" : "#f43f5e";
-          const stroke = isCorrectColor ? "#a7f3d0" : "#fecdd3";
-
           highlightList.forEach(pos => {
             const sy = topY + (pos.string - 1) * stringGap;
             const cx = pos.fret === 0 ? startX + 14 : nutX + (pos.fret - 0.5) * fretWidth;
-
-            svg.appendChild(createSvgEl("circle", { cx, cy: sy, r: 22.5, fill: fill, opacity: 0.3 }));
-            svg.appendChild(createSvgEl("circle", { cx, cy: sy, r: 17, fill: fill, stroke: stroke, "stroke-width": 2.6 }));
-            svg.appendChild(createSvgEl("text", {
-              x: cx, y: sy + 5.5, "font-size": 15.5, "font-weight": 900,
-              fill: "#ffffff", "text-anchor": "middle"
-            }, state.currentNote.id));
+            svg.appendChild(createSvgEl("circle", { cx, cy: sy, r: 22, fill: "#10b981", opacity: 0.3 }));
+            svg.appendChild(createSvgEl("circle", {
+              cx, cy: sy, r: 17, fill: "#10b981", stroke: "#d1fae5", "stroke-width": 2.5
+            }));
+            if (showLabels) {
+              svg.appendChild(createSvgEl("text", {
+                x: cx, y: sy + 5.5, "font-size": 15.5, "font-weight": 900,
+                fill: "#ffffff", "text-anchor": "middle"
+              }, state.currentNote.id));
+            }
           });
         }
 
-        if (interactiveMode) {
+        if (state.wrongFlash) {
+          const sy = topY + (state.wrongFlash.string - 1) * stringGap;
+          const cx = state.wrongFlash.fret === 0 ? startX + 14 : nutX + (state.wrongFlash.fret - 0.5) * fretWidth;
+          svg.appendChild(createSvgEl("circle", {
+            cx, cy: sy, r: 17, fill: "#ef4444", class: "wrong-flash"
+          }));
+        }
+
+        if (interactive) {
           for (let s = 1; s <= 6; s++) {
             const sy = topY + (s - 1) * stringGap;
             for (let f = 0; f <= 12; f++) {
-              const cx = f === 0 ? startX + 14 : nutX + (f - 0.5) * fretWidth;
-              const hit = createSvgEl("circle", {
-                cx, cy: sy, r: 19, fill: "transparent", class: "hit-target"
+              const rx = f === 0 ? startX - 6 : nutX + (f - 1) * fretWidth;
+              const rw = f === 0 ? 46 : fretWidth;
+              const rect = createSvgEl("rect", {
+                x: rx, y: sy - stringGap / 2, width: rw, height: stringGap,
+                fill: "transparent", class: "hit-target"
               });
-              hit.addEventListener("click", function () {
-                handleFretTap(s, f, cx, sy);
-              });
-              svg.appendChild(hit);
+              rect.addEventListener("click", function () { handleFretTap(s, f); });
+              svg.appendChild(rect);
             }
           }
         }
       }
 
-      // Vẽ cần đàn DỌC 12 ngăn (iPad xoay đứng: dây 6 E2 bên trái -> dây 1 E4 bên phải, lược đàn ở trên)
-      function renderVerticalFretboard(svg, highlightList, isCorrectColor, interactiveMode) {
-        svg.setAttribute("viewBox", "0 0 360 760");
-        const startX = 62;
-        const stringGap = 50; // 6 dây: x = 62, 112, 162, 212, 262, 312
-        const nutY = 82;
-        const fretHeight = 54; // 12 ngăn: y = 82 -> 730
-        const boardLeftX = startX - 16;
-        const boardWidth = 5 * stringGap + 32;
-        const boardBottomY = nutY + 12 * fretHeight;
-        // Thứ tự hiển thị từ trái sang phải: dây 6 (E2) -> dây 1 (E4)
-        const stringOrder = [
-          { num: 6, label: "E2", thickness: 3.6 },
-          { num: 5, label: "A2", thickness: 3.1 },
-          { num: 4, label: "D3", thickness: 2.6 },
-          { num: 3, label: "G3", thickness: 2.1 },
-          { num: 2, label: "B3", thickness: 1.7 },
-          { num: 1, label: "E4", thickness: 1.4 }
-        ];
-        const fretInlays = [3, 5, 7, 9, 12];
+      function renderFretboardVertical(svg, highlightList, showLabels, interactive) {
+        svg.setAttribute("viewBox", "0 0 385 870");
+        const startX = 72;
+        const stringGap = 52;
+        const nutY = 86;
+        const boardBottomY = 834;
+        const boardHeight = boardBottomY - nutY;
+        const fretHeight = boardHeight / 12;
+        const stringOrder = [6, 5, 4, 3, 2, 1];
+        const boardLeftX = startX - 18;
+        const boardWidth = 5 * stringGap + 36;
 
-        // Nền gỗ cần đàn dọc
         svg.appendChild(createSvgEl("rect", {
-          x: boardLeftX, y: nutY, width: boardWidth, height: 12 * fretHeight,
-          rx: 6, fill: "#1e242b", stroke: "#334155", "stroke-width": 1.2
+          x: boardLeftX, y: nutY, width: boardWidth, height: boardHeight,
+          rx: 6, fill: "#2d1f16", stroke: "#5c4033", "stroke-width": 1.5
         }));
 
-        // Nhãn ngăn 0 (dây buông)
+        svg.appendChild(createSvgEl("rect", {
+          x: boardLeftX, y: nutY - 10, width: boardWidth, height: 10,
+          rx: 3, fill: "#e7d8c9"
+        }));
+
         svg.appendChild(createSvgEl("text", {
-          x: 24, y: 61, "font-size": 15, "font-weight": 800,
-          fill: "#cbd5e1", "text-anchor": "middle"
+          x: boardLeftX - 14, y: 65, "font-size": 17, "font-weight": 900,
+          fill: "#cbd5e1", "text-anchor": "end"
         }, "0"));
 
-        // Phím đàn ngang 1–12 & số ngăn bên trái
         for (let f = 1; f <= 12; f++) {
-          const fy = nutY + f * fretHeight;
-          const cy = nutY + (f - 0.5) * fretHeight;
-          svg.appendChild(createSvgEl("text", {
-            x: 24, y: cy + 5.5, "font-size": 15.5, "font-weight": 800,
-            fill: f === 12 ? "#38bdf8" : "#cbd5e1", "text-anchor": "middle"
-          }, String(f)));
+          const y = nutY + f * fretHeight;
           svg.appendChild(createSvgEl("line", {
-            x1: boardLeftX, y1: fy, x2: boardLeftX + boardWidth, y2: fy,
-            stroke: "#64748b", "stroke-width": 2.2
+            x1: boardLeftX, y1: y, x2: boardLeftX + boardWidth, y2: y,
+            stroke: "#9ca3af", "stroke-width": f === 12 ? 3.8 : 2
           }));
+          svg.appendChild(createSvgEl("text", {
+            x: boardLeftX - 14, y: nutY + (f - 0.5) * fretHeight + 6,
+            "font-size": 17, "font-weight": 900,
+            fill: "#f1f5f9", "text-anchor": "end"
+          }, String(f)));
         }
 
-        // Chấm tròn định vị (3, 5, 7, 9 và chấm đôi 12)
-        fretInlays.forEach(f => {
-          const cy = nutY + (f - 0.5) * fretHeight;
-          if (f === 12) {
-            svg.appendChild(createSvgEl("circle", { cx: startX + 1.5 * stringGap, cy, r: 8, fill: "#475569" }));
-            svg.appendChild(createSvgEl("circle", { cx: startX + 3.5 * stringGap, cy, r: 8, fill: "#475569" }));
-          } else {
-            svg.appendChild(createSvgEl("circle", { cx: startX + 2.5 * stringGap, cy, r: 8, fill: "#475569" }));
-          }
+        const midX = startX + 2.5 * stringGap;
+        [3, 5, 7, 9].forEach(f => {
+          svg.appendChild(createSvgEl("circle", {
+            cx: midX, cy: nutY + (f - 0.5) * fretHeight, r: 8,
+            fill: "rgba(255, 248, 231, 0.25)"
+          }));
         });
+        const y12 = nutY + 11.5 * fretHeight;
+        svg.appendChild(createSvgEl("circle", { cx: startX + 1 * stringGap, cy: y12, r: 8, fill: "rgba(255, 248, 231, 0.25)" }));
+        svg.appendChild(createSvgEl("circle", { cx: startX + 4 * stringGap, cy: y12, r: 8, fill: "rgba(255, 248, 231, 0.25)" }));
 
-        // Lược đàn (Nut) ở trên cùng
-        svg.appendChild(createSvgEl("rect", {
-          x: boardLeftX - 1, y: nutY - 5, width: boardWidth + 2, height: 8,
-          rx: 2, fill: "#e2e8f0"
-        }));
-
-        // 6 dây đàn dọc + nhãn tên dây trên đầu
-        stringOrder.forEach((s, idx) => {
+        // Thứ tự dọc từ TRÁI sang PHẢI: ⑥ (5.5px, #d4a045) -> ① (1.2px, #f8fafc)
+        stringOrder.forEach((stringNum, idx) => {
           const sx = startX + idx * stringGap;
+          const cfg = REALISTIC_STRINGS[stringNum];
+
           svg.appendChild(createSvgEl("text", {
-            x: sx, y: 28, "font-size": 16, "font-weight": 800,
-            fill: "#e2e8f0", "text-anchor": "middle"
-          }, s.label));
+            x: sx, y: 31, "font-size": 24, "font-weight": 900,
+            fill: cfg.color, "text-anchor": "middle"
+          }, cfg.label));
+
           svg.appendChild(createSvgEl("line", {
-            x1: sx, y1: nutY - 5, x2: sx, y2: boardBottomY,
-            stroke: "#cbd5e1", "stroke-width": s.thickness, opacity: 0.9
+            x1: sx, y1: nutY - 4, x2: sx, y2: boardBottomY,
+            stroke: cfg.color, "stroke-width": cfg.width
           }));
         });
 
-        // Các chấm tròn sáng báo vị trí đúng / đã tìm thấy
-        if (highlightList && highlightList.length > 0 && state.currentNote) {
-          const fill = isCorrectColor ? "#10b981" : "#f43f5e";
-          const stroke = isCorrectColor ? "#a7f3d0" : "#fecdd3";
+        if (state.mapMode) {
+          stringOrder.forEach((stringNum, idx) => {
+            const sx = startX + idx * stringGap;
+            const openObj = OPEN_STRING_MIDI.find(o => o.string === stringNum);
+            for (let f = 0; f <= 12; f++) {
+              const midi = openObj.midi + f;
+              const noteObj = NOTES.find(n => n.midi === midi);
+              if (!noteObj) continue;
+              const cy = f === 0 ? 57 : nutY + (f - 0.5) * fretHeight;
+              const c = NOTE_COLOR_MAP[noteObj.id] || { fill: "#38bdf8", stroke: "#e0f2fe" };
+              const isSelected = isMapNoteSelected(noteObj);
+              const isDimmed = state.mapSelectedNoteId && !isSelected;
 
+              const g = createSvgEl("g", { class: "hit-target", opacity: isDimmed ? 0.2 : 1 });
+              if (isSelected) {
+                g.appendChild(createSvgEl("circle", { cx: sx, cy, r: 22, fill: c.fill, opacity: 0.42 }));
+              }
+              g.appendChild(createSvgEl("circle", {
+                cx: sx, cy, r: isSelected ? 18 : 16,
+                fill: c.fill, stroke: isSelected ? "#ffffff" : c.stroke,
+                "stroke-width": isSelected ? 2.8 : 2
+              }));
+              g.appendChild(createSvgEl("text", {
+                x: sx, y: cy + 5, "font-size": isSelected ? 14 : 12.5, "font-weight": 900,
+                fill: c.text || "#ffffff", "text-anchor": "middle"
+              }, noteObj.id));
+              g.addEventListener("click", function () { handleMapNoteTap(noteObj); });
+              svg.appendChild(g);
+            }
+          });
+          return;
+        }
+
+        if (highlightList && highlightList.length > 0 && state.currentNote) {
           highlightList.forEach(pos => {
-            const idx = 6 - pos.string; // dây 6 -> idx 0 (trái), dây 1 -> idx 5 (phải)
+            const idx = stringOrder.indexOf(pos.string);
+            if (idx === -1) return;
             const sx = startX + idx * stringGap;
             const cy = pos.fret === 0 ? 57 : nutY + (pos.fret - 0.5) * fretHeight;
-
-            svg.appendChild(createSvgEl("circle", { cx: sx, cy, r: 23, fill: fill, opacity: 0.3 }));
-            svg.appendChild(createSvgEl("circle", { cx: sx, cy, r: 17.5, fill: fill, stroke: stroke, "stroke-width": 2.6 }));
-            svg.appendChild(createSvgEl("text", {
-              x: sx, y: cy + 5.5, "font-size": 15.5, "font-weight": 900,
-              fill: "#ffffff", "text-anchor": "middle"
-            }, state.currentNote.id));
+            svg.appendChild(createSvgEl("circle", { cx: sx, cy, r: 23, fill: "#10b981", opacity: 0.3 }));
+            svg.appendChild(createSvgEl("circle", {
+              cx: sx, cy, r: 18, fill: "#10b981", stroke: "#d1fae5", "stroke-width": 2.5
+            }));
+            if (showLabels) {
+              svg.appendChild(createSvgEl("text", {
+                x: sx, y: cy + 5.5, "font-size": 15.5, "font-weight": 900,
+                fill: "#ffffff", "text-anchor": "middle"
+              }, state.currentNote.id));
+            }
           });
         }
 
-        // Lớp vùng chạm vô hình cho chế độ "Bấm cần đàn"
-        if (interactiveMode) {
-          stringOrder.forEach((s, idx) => {
+        if (state.wrongFlash) {
+          const idx = stringOrder.indexOf(state.wrongFlash.string);
+          if (idx !== -1) {
+            const sx = startX + idx * stringGap;
+            const cy = state.wrongFlash.fret === 0 ? 57 : nutY + (state.wrongFlash.fret - 0.5) * fretHeight;
+            svg.appendChild(createSvgEl("circle", { cx: sx, cy, r: 18, fill: "#ef4444", class: "wrong-flash" }));
+          }
+        }
+
+        if (interactive) {
+          stringOrder.forEach((stringNum, idx) => {
             const sx = startX + idx * stringGap;
             for (let f = 0; f <= 12; f++) {
-              const cy = f === 0 ? 57 : nutY + (f - 0.5) * fretHeight;
-              const hit = createSvgEl("circle", {
-                cx: sx, cy, r: 22, fill: "transparent", class: "hit-target"
+              const ry = f === 0 ? 34 : nutY + (f - 1) * fretHeight;
+              const rh = f === 0 ? 44 : fretHeight;
+              const rect = createSvgEl("rect", {
+                x: sx - stringGap / 2, y: ry, width: stringGap, height: rh,
+                fill: "transparent", class: "hit-target"
               });
-              hit.addEventListener("click", function () {
-                handleFretTap(s.num, f, sx, cy);
-              });
-              svg.appendChild(hit);
+              rect.addEventListener("click", function () { handleFretTap(stringNum, f); });
+              svg.appendChild(rect);
             }
           });
         }
       }
 
-      function renderFretboard(highlightList, isCorrectColor, interactiveMode) {
-        state.lastHighlightList = highlightList || [];
-        state.lastHighlightCorrect = isCorrectColor;
-        state.lastInteractive = interactiveMode;
+      function updateUI() {
+        const workspace = document.getElementById("workspace");
+        const dock = document.getElementById("answers-dock");
+        const mapBtn = document.getElementById("map-toggle-btn");
+        const fretTitle = document.getElementById("fret-panel-title");
 
-        const svg = document.getElementById("fretboard-svg");
-        if (!svg) return;
-        while (svg.firstChild) svg.removeChild(svg.firstChild);
-
-        if (isVerticalFretboard()) {
-          renderVerticalFretboard(svg, highlightList, isCorrectColor, interactiveMode);
+        if (state.mapMode) {
+          workspace.classList.add("map-expanded");
+          dock.classList.add("map-hidden");
+          mapBtn.classList.add("map-active");
+          mapBtn.textContent = "🗺️ Đóng bản đồ";
+          fretTitle.textContent = "Bản đồ nốt nhạc (E2–E5) — Chạm nốt để nghe & tô sáng";
         } else {
-          renderHorizontalFretboard(svg, highlightList, isCorrectColor, interactiveMode);
+          workspace.classList.remove("map-expanded");
+          dock.classList.remove("map-hidden");
+          mapBtn.classList.remove("map-active");
+          mapBtn.textContent = "🗺️ Bản đồ";
+          fretTitle.textContent = "Cần đàn Guitar 12 ngăn";
+          if (state.mode === "fretboard") {
+            dock.classList.add("fret-mode");
+          } else {
+            dock.classList.remove("fret-mode");
+          }
+        }
+
+        document.getElementById("question-progress").innerHTML =
+          `Câu <span>${Math.min(state.questionIndex + 1, TOTAL_QUESTIONS)} / ${TOTAL_QUESTIONS}</span>`;
+        document.getElementById("score-badge").innerHTML =
+          `Điểm: <span>${state.score}</span>`;
+      }
+
+      function updateMapHint() {
+        const headHint = document.getElementById("map-head-hint");
+        const headClearBtn = document.getElementById("map-head-clear-btn");
+
+        if (state.mapSelectedNoteId) {
+          const noteObj = NOTES.find(n => n.id === state.mapSelectedNoteId);
+          if (state.mapMatchMode === "letter" && noteObj) {
+            const positions = getAllLetterPositions(noteObj.letter);
+            const octaves = Array.from(new Set(positions.map(p => p.noteId))).join(", ");
+            headHint.textContent = `Đang chọn tất cả nốt ${noteObj.letter} (${positions.length} vị trí: ${octaves})`;
+          } else {
+            const positions = noteObj ? getAllUnisonPositions(noteObj.midi) : [];
+            const posText = positions.map(p => `D${p.string}-N${p.fret}`).join(" • ");
+            headHint.textContent = `Đang chọn: ${state.mapSelectedNoteId} (${positions.length} vị trí: ${posText})`;
+          }
+          headClearBtn.style.display = "inline-block";
+        } else {
+          headHint.textContent = state.mapMatchMode === "letter"
+            ? "Chạm nốt để nghe & tô sáng mọi quãng cùng tên"
+            : "Chạm nốt để nghe & tô sáng cùng quãng";
+          headClearBtn.style.display = "none";
         }
       }
 
-      function showWrongFretFlash(cx, sy) {
-        const svg = document.getElementById("fretboard-svg");
-        if (!svg) return;
-        const ring = createSvgEl("circle", {
-          cx, cy: sy, r: 17,
-          fill: "rgba(244, 63, 94, 0.55)",
-          stroke: "#fecdd3",
-          "stroke-width": 2.5,
-          class: "wrong-flash"
-        });
-        svg.appendChild(ring);
-        setTimeout(() => {
-          if (ring.parentNode) ring.parentNode.removeChild(ring);
-        }, 460);
+      function handleMapNoteTap(noteObj) {
+        if (!state.mapMode) return;
+        playGuitarTone(noteObj.freq);
+        if (state.mapSelectedNoteId === noteObj.id) {
+          state.mapSelectedNoteId = null;
+        } else {
+          state.mapSelectedNoteId = noteObj.id;
+        }
+        updateMapHint();
+        renderFretboard([], true, false);
       }
 
-      // Quản lý lịch sử localStorage
+      function exitMapMode() {
+        if (!state.mapMode) return;
+        state.mapMode = false;
+        state.mapSelectedNoteId = null;
+        updateUI();
+        if (state.currentNote) {
+          renderStaff(state.currentNote, state.answered ? "#34d399" : "#f8fafc");
+        }
+        if (state.answered) {
+          renderFretboard(state.targetPositions, true, false);
+          if (!state.autoAdvance) {
+            document.getElementById("next-manual-btn").classList.add("visible");
+          } else {
+            scheduleNextQuestion();
+          }
+        } else {
+          const found = state.targetPositions.filter(p => state.foundKeys.has(p.key));
+          renderFretboard(state.mode === "fretboard" ? found : [], true, state.mode === "fretboard");
+        }
+      }
+
+      function scheduleNextQuestion() {
+        stopTimer();
+        const nextBtn = document.getElementById("next-manual-btn");
+        const isLast = state.questionIndex + 1 >= TOTAL_QUESTIONS;
+        nextBtn.textContent = isLast ? "Xem kết quả →" : "Câu tiếp →";
+
+        if (!state.autoAdvance) {
+          nextBtn.classList.add("visible");
+          return;
+        }
+
+        nextBtn.classList.remove("visible");
+        const wrap = document.getElementById("countdown-wrap");
+        const fill = document.getElementById("countdown-fill");
+        const text = document.getElementById("timer-text");
+        const totalMs = state.delayMs;
+        const start = Date.now();
+        wrap.classList.add("visible");
+        fill.style.transform = "scaleX(1)";
+        text.textContent = `Chuyển sau ${(totalMs / 1000).toFixed(1)}s`;
+
+        state.timerInterval = setInterval(() => {
+          const elapsed = Date.now() - start;
+          const remain = Math.max(0, 1 - elapsed / totalMs);
+          fill.style.transform = `scaleX(${remain})`;
+          text.textContent = isLast
+            ? `Tổng kết sau ${Math.max(0, (totalMs - elapsed) / 1000).toFixed(1)}s`
+            : `Chuyển sau ${Math.max(0, (totalMs - elapsed) / 1000).toFixed(1)}s`;
+        }, 50);
+
+        state.timerId = setTimeout(() => {
+          stopTimer();
+          goNextOrFinish();
+        }, totalMs);
+      }
+
+      function goNextOrFinish() {
+        stopTimer();
+        document.getElementById("next-manual-btn").classList.remove("visible");
+        if (state.questionIndex + 1 >= TOTAL_QUESTIONS) {
+          finishSession();
+        } else {
+          state.questionIndex += 1;
+          renderQuestion();
+        }
+      }
+
+      function renderQuestion() {
+        stopTimer();
+        state.answered = false;
+        state.hadMistakeOnCurrent = false;
+        state.foundKeys = new Set();
+        state.wrongFlash = null;
+        state.currentNote = drawNextNoteFromBag();
+        state.targetPositions = getAllUnisonPositions(state.currentNote.midi);
+
+        document.querySelectorAll(".note-btn").forEach(btn => {
+          btn.disabled = false;
+          btn.classList.remove("correct", "wrong");
+        });
+        document.getElementById("next-manual-btn").classList.remove("visible");
+
+        updateUI();
+
+        const fb = document.getElementById("feedback-box");
+        const fbMain = document.getElementById("feedback-main");
+        const fbSub = document.getElementById("feedback-sub");
+        const staffPill = document.getElementById("staff-status-pill");
+        const fretPill = document.getElementById("fret-status-pill");
+        const fretBar = document.getElementById("fret-mode-bar");
+
+        fb.className = "feedback-box";
+        staffPill.textContent = state.filter === "staff" ? "Trong khuông" : state.filter === "upper" ? "Trên khuông" : "E2 – E5";
+
+        if (state.mode === "fretboard") {
+          fbMain.textContent = "Tìm đủ các vị trí đúng trên cần đàn";
+          fbSub.textContent = `Đã tìm: 0 / ${state.targetPositions.length} vị trí`;
+          fretPill.textContent = `Đã tìm: 0 / ${state.targetPositions.length}`;
+          fretBar.textContent = `Đã tìm: 0 / ${state.targetPositions.length} vị trí — Chạm trực tiếp lên cần đàn`;
+        } else {
+          fbMain.textContent = "Chọn tên nốt tương ứng (C–B)";
+          fbSub.textContent = "Bấm 1 trong 7 phím màu phía dưới";
+          fretPill.textContent = "12 ngăn • Đủ đồng âm";
+        }
+
+        renderStaff(state.currentNote, "#f8fafc");
+        renderFretboard([], true, state.mode === "fretboard");
+      }
+
+      function handleNameAnswer(letter, btnEl) {
+        if (state.answered || state.mapMode || state.mode !== "name") return;
+        state.answered = true;
+        playGuitarTone(state.currentNote.freq);
+
+        const isCorrect = letter === state.currentNote.letter;
+        document.querySelectorAll(".note-btn").forEach(b => {
+          b.disabled = true;
+          if (b.dataset.note === state.currentNote.letter) b.classList.add("correct");
+        });
+
+        const fb = document.getElementById("feedback-box");
+        const fbMain = document.getElementById("feedback-main");
+        const fbSub = document.getElementById("feedback-sub");
+        const posText = state.targetPositions.map(p => `D${p.string}-N${p.fret}`).join(" • ");
+
+        if (isCorrect) {
+          state.score += 1;
+          fb.className = "feedback-box ok";
+          fbMain.textContent = `Chính xác! ${state.currentNote.id}`;
+          renderStaff(state.currentNote, "#34d399");
+        } else {
+          btnEl.classList.add("wrong");
+          state.missedNotes.push(state.currentNote.id);
+          fb.className = "feedback-box err";
+          fbMain.textContent = `Chưa đúng — Đáp án là ${state.currentNote.id}`;
+          renderStaff(state.currentNote, "#f87171");
+        }
+        fbSub.textContent = posText;
+        updateUI();
+        renderFretboard(state.targetPositions, true, false);
+        scheduleNextQuestion();
+      }
+
+      function handleFretTap(stringNum, fretNum) {
+        if (state.answered || state.mapMode || state.mode !== "fretboard") return;
+        const openObj = OPEN_STRING_MIDI.find(o => o.string === stringNum);
+        const tappedMidi = openObj.midi + fretNum;
+        const key = `${stringNum}-${fretNum}`;
+
+        if (tappedMidi === state.currentNote.midi) {
+          if (state.foundKeys.has(key)) return;
+          state.foundKeys.add(key);
+          playGuitarTone(state.currentNote.freq);
+
+          const foundList = state.targetPositions.filter(p => state.foundKeys.has(p.key));
+          const total = state.targetPositions.length;
+          const fb = document.getElementById("feedback-box");
+          const fbMain = document.getElementById("feedback-main");
+          const fbSub = document.getElementById("feedback-sub");
+          const fretPill = document.getElementById("fret-status-pill");
+          const fretBar = document.getElementById("fret-mode-bar");
+
+          fretPill.textContent = `Đã tìm: ${foundList.length} / ${total}`;
+          fretBar.textContent = `Đã tìm: ${foundList.length} / ${total} vị trí (${state.currentNote.id})`;
+
+          if (foundList.length >= total) {
+            state.answered = true;
+            if (!state.hadMistakeOnCurrent) {
+              state.score += 1;
+            } else {
+              state.missedNotes.push(state.currentNote.id);
+            }
+            fb.className = "feedback-box ok";
+            fbMain.textContent = `Hoàn tất! ${state.currentNote.id} (${total} vị trí)`;
+            fbSub.textContent = state.targetPositions.map(p => `D${p.string}-N${p.fret}`).join(" • ");
+            renderStaff(state.currentNote, "#34d399");
+            updateUI();
+            renderFretboard(state.targetPositions, true, false);
+            scheduleNextQuestion();
+          } else {
+            fb.className = "feedback-box ok";
+            fbMain.textContent = `Đúng vị trí D${stringNum}-N${fretNum}!`;
+            fbSub.textContent = `Đã tìm: ${foundList.length} / ${total} vị trí`;
+            renderFretboard(foundList, true, true);
+          }
+        } else {
+          state.hadMistakeOnCurrent = true;
+          playWrongBuzz();
+          state.wrongFlash = { string: stringNum, fret: fretNum };
+          const fb = document.getElementById("feedback-box");
+          fb.className = "feedback-box err";
+          document.getElementById("feedback-main").textContent = `Chưa đúng cao độ (D${stringNum}-N${fretNum})`;
+          const foundList = state.targetPositions.filter(p => state.foundKeys.has(p.key));
+          renderFretboard(foundList, true, true);
+          setTimeout(() => {
+            state.wrongFlash = null;
+          }, 420);
+        }
+      }
+
+      function saveHistory(entry) {
+        try {
+          const raw = localStorage.getItem(HISTORY_KEY);
+          const list = raw ? JSON.parse(raw) : [];
+          list.unshift(entry);
+          if (list.length > MAX_HISTORY) list.length = MAX_HISTORY;
+          localStorage.setItem(HISTORY_KEY, JSON.stringify(list));
+        } catch (e) {}
+      }
+
       function loadHistory() {
         try {
           const raw = localStorage.getItem(HISTORY_KEY);
-          const parsed = raw ? JSON.parse(raw) : [];
-          return Array.isArray(parsed) ? parsed : [];
+          return raw ? JSON.parse(raw) : [];
         } catch (e) {
           return [];
         }
       }
 
-      function saveHistoryEntry(entry) {
-        try {
-          const history = loadHistory();
-          history.unshift(entry);
-          localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(0, MAX_HISTORY)));
-        } catch (e) {}
-      }
-
       function renderHistoryModal() {
         const listEl = document.getElementById("history-list");
-        const history = loadHistory();
-        if (history.length === 0) {
-          listEl.innerHTML = '<div class="history-empty">Chưa có lượt làm bài nào được lưu.<br/>Hoàn thành 20 câu để lưu kết quả vào đây!</div>';
+        const list = loadHistory();
+        if (!list.length) {
+          listEl.innerHTML = `<div style="text-align:center;color:#94a3b8;padding:18px 0;">Chưa có lịch sử luyện tập nào.</div>`;
           return;
         }
-        listEl.innerHTML = history.map(item => {
-          const dateStr = new Date(item.timestamp).toLocaleString("vi-VN", {
-            hour: "2-digit",
-            minute: "2-digit",
-            day: "2-digit",
-            month: "2-digit",
-            year: "numeric"
-          });
-          const missedTags = item.missed && item.missed.length > 0
-            ? item.missed.map(n => `<span class="note-tag">${n}</span>`).join("")
-            : '<span class="note-tag perfect">Hoàn hảo!</span>';
-
-          return `
-            <div class="history-item">
-              <div class="history-top">
-                <span class="history-date">${dateStr}</span>
-                <span class="history-badge">${item.modeLabel || "Tên nốt"}${item.filterLabel ? " • " + item.filterLabel : ""}</span>
-              </div>
-              <div class="history-metrics">
-                <span style="color: var(--amber-light);">${item.score}/${item.total}</span>
-                <span style="color: var(--emerald-light);">${item.accuracy}%</span>
-                <span style="color: var(--sky);">TB: ${item.avgSec}s</span>
-              </div>
-              <div class="tag-list">${missedTags}</div>
+        listEl.innerHTML = list.map(item => `
+          <div class="history-item">
+            <div>
+              <div style="font-weight:800;color:#f8fafc;">${item.modeLabel} • ${item.filterLabel}</div>
+              <div style="font-size:0.74rem;color:#94a3b8;margin-top:2px;">${item.date} • ${item.duration}s</div>
             </div>
-          `;
-        }).join("");
-      }
-
-      function stopTimer() {
-        if (state.timerId) {
-          clearInterval(state.timerId);
-          state.timerId = null;
-        }
-      }
-
-      function updateTimerUI(ms) {
-        const fill = document.getElementById("progress-fill");
-        const text = document.getElementById("timer-text");
-        const ratio = Math.max(0, Math.min(1, ms / state.speedMs));
-        fill.style.width = (ratio * 100) + "%";
-        text.textContent = "Chuyển sau " + (Math.max(0, ms) / 1000).toFixed(1) + "s";
-      }
-
-      function setCenterSlot(mode) {
-        const cd = document.getElementById("countdown-wrap");
-        const nextBtn = document.getElementById("next-manual-btn");
-        const fretBar = document.getElementById("fret-mode-bar");
-
-        if (mode === "countdown") {
-          cd.classList.add("visible");
-          nextBtn.classList.remove("visible");
-          fretBar.classList.remove("visible");
-        } else if (mode === "next") {
-          cd.classList.remove("visible");
-          nextBtn.textContent = state.questionNum >= TOTAL_QUESTIONS ? "Xem kết quả →" : "Câu tiếp →";
-          nextBtn.classList.add("visible");
-          fretBar.classList.remove("visible");
-        } else if (mode === "fret-prompt") {
-          cd.classList.remove("visible");
-          nextBtn.classList.remove("visible");
-          fretBar.classList.add("visible");
-        } else {
-          cd.classList.remove("visible");
-          nextBtn.classList.remove("visible");
-          fretBar.classList.remove("visible");
-        }
-      }
-
-      function startAutoNextTimer(onComplete) {
-        stopTimer();
-        setCenterSlot("countdown");
-        state.remainingMs = state.speedMs;
-        state.timerStart = performance.now();
-        updateTimerUI(state.remainingMs);
-
-        state.timerId = setInterval(() => {
-          const elapsed = performance.now() - state.timerStart;
-          const left = state.remainingMs - elapsed;
-          if (left <= 0) {
-            stopTimer();
-            updateTimerUI(0);
-            onComplete();
-          } else {
-            updateTimerUI(left);
-          }
-        }, 40);
-      }
-
-      function updateAutoToggleUI() {
-        const btn = document.getElementById("auto-toggle-btn");
-        if (state.autoAdvance) {
-          btn.textContent = "Tự động: BẬT";
-          btn.classList.add("auto-on");
-          btn.classList.remove("auto-off");
-        } else {
-          btn.textContent = "Tự động: TẮT";
-          btn.classList.add("auto-off");
-          btn.classList.remove("auto-on");
-        }
-      }
-
-      function applyModeUI() {
-        const dock = document.getElementById("answers-dock");
-        if (state.mode === "fretboard") {
-          dock.classList.add("fret-mode");
-        } else {
-          dock.classList.remove("fret-mode");
-        }
-        const rangeMap = { all: "E2 – E5", staff: "E3 – F4", upper: "G4 – E5" };
-        document.getElementById("range-label").textContent = rangeMap[state.filter] || "E2 – E5";
+            <div style="text-align:right;">
+              <div class="history-score">${item.score} / ${item.total}</div>
+              <div style="font-size:0.72rem;color:#34d399;font-weight:700;">${item.acc}%</div>
+            </div>
+          </div>
+        `).join("");
       }
 
       function finishSession() {
-        stopTimer();
-        setCenterSlot("none");
-        const accuracy = Math.round((state.score / TOTAL_QUESTIONS) * 100);
-        const avgSec = (state.totalResponseMs / TOTAL_QUESTIONS / 1000).toFixed(1);
-        const modeLabel = MODE_LABELS[state.mode] || "Tên nốt";
-        const filterLabel = FILTER_LABELS[state.filter] || "Tất cả (E2–E5)";
+        const duration = Math.max(1, Math.round((Date.now() - state.sessionStartTs) / 1000));
+        const acc = Math.round((state.score / TOTAL_QUESTIONS) * 100);
+        const modeLabel = state.mode === "fretboard" ? "Bấm cần đàn" : "Tên nốt";
+        const filterLabel = state.filter === "staff" ? "Trong khuông" : state.filter === "upper" ? "Trên khuông" : "Tất cả (E2–E5)";
 
-        saveHistoryEntry({
-          timestamp: Date.now(),
-          mode: state.mode,
-          modeLabel: modeLabel,
-          filter: state.filter,
-          filterLabel: filterLabel,
+        saveHistory({
+          date: new Date().toLocaleString("vi-VN"),
+          modeLabel,
+          filterLabel,
           score: state.score,
           total: TOTAL_QUESTIONS,
-          accuracy: accuracy,
-          avgSec: avgSec,
-          missed: state.missedNotes.slice()
+          acc,
+          duration
         });
 
         document.getElementById("summary-mode").textContent = `Chế độ: ${modeLabel} • ${filterLabel}`;
-        document.getElementById("sum-score").textContent = state.score + "/" + TOTAL_QUESTIONS;
-        document.getElementById("sum-acc").textContent = accuracy + "%";
-        document.getElementById("sum-avg").textContent = avgSec + "s";
+        document.getElementById("sum-score").textContent = `${state.score} / ${TOTAL_QUESTIONS}`;
+        document.getElementById("sum-acc").textContent = `${acc}%`;
+        document.getElementById("sum-time").textContent = `${duration}s`;
 
         const missedEl = document.getElementById("sum-missed");
         if (state.missedNotes.length === 0) {
-          missedEl.innerHTML = '<span class="note-tag perfect">Tuyệt vời! Không sai nốt nào!</span>';
+          missedEl.textContent = "Xuất sắc! Bạn trả lời chính xác cả 10 câu.";
         } else {
-          missedEl.innerHTML = state.missedNotes.map(n => `<span class="note-tag">${n}</span>`).join("");
+          const unique = Array.from(new Set(state.missedNotes));
+          missedEl.textContent = `Các nốt cần ôn lại: ${unique.join(", ")}`;
         }
 
         document.getElementById("summary-modal").classList.add("open");
       }
 
-      function renderQuestion() {
-        stopTimer();
-        applyModeUI();
-
-        if (state.questionNum >= TOTAL_QUESTIONS) {
-          finishSession();
-          return;
-        }
-
-        state.answered = false;
-        state.madeMistake = false;
-        state.foundKeys = new Set();
-        state.questionNum += 1;
-        state.currentNote = nextFromBag();
-        state.targetPositions = getAllUnisonPositions(state.currentNote.midi);
-        state.questionStartTime = performance.now();
-
-        document.getElementById("question-progress").innerHTML = `Câu <span>${state.questionNum} / ${TOTAL_QUESTIONS}</span>`;
-        document.getElementById("score-badge").innerHTML = `Điểm: <span>${state.score}</span>`;
-
-        const fb = document.getElementById("feedback-box");
-        fb.className = "feedback-box";
-        const pill = document.getElementById("staff-status-pill");
-        pill.className = "staff-status-pill";
-
-        if (state.mode === "fretboard") {
-          const totalPos = state.targetPositions.length;
-          pill.textContent = `Đã tìm: 0 / ${totalPos} vị trí`;
-          document.getElementById("feedback-main").textContent = `Tìm đủ ${totalPos} vị trí đúng cao độ trên cần đàn`;
-          document.getElementById("feedback-sub").textContent = `0 / ${totalPos} vị trí`;
-          document.getElementById("fret-mode-bar").textContent = `Chạm chọn đủ ${totalPos} vị trí trên cần đàn (ngăn 0 – 12)`;
-          setCenterSlot("fret-prompt");
-          renderFretboard([], true, true);
-        } else {
-          pill.textContent = "Chạm nghe lại (R)";
-          document.getElementById("feedback-main").textContent = "Hãy chọn tên nốt tương ứng...";
-          document.getElementById("feedback-sub").textContent = "C – D – E – F – G – A – B";
-          setCenterSlot("none");
-          document.querySelectorAll(".note-btn").forEach(btn => {
-            btn.disabled = false;
-            btn.classList.remove("dimmed", "correct-pick", "wrong-pick");
-          });
-          renderFretboard([], true, false);
-        }
-
-        renderStaff(state.currentNote, "#f8fafc");
-        playGuitarTone(state.currentNote.freq);
-      }
-
       function startNewSession() {
         stopTimer();
+        state.mapMode = false;
+        state.mapSelectedNoteId = null;
+        state.questionIndex = 0;
+        state.score = 0;
+        state.missedNotes = [];
+        state.bag = [];
+        state.sessionStartTs = Date.now();
         document.getElementById("summary-modal").classList.remove("open");
         document.getElementById("history-modal").classList.remove("open");
-        document.getElementById("confirm-clear-row").classList.remove("open");
-
-        state.bag = [];
-        state.questionNum = 0;
-        state.score = 0;
-        state.totalResponseMs = 0;
-        state.missedNotes = [];
-        state.answered = false;
-        state.madeMistake = false;
-        state.foundKeys = new Set();
-
-        document.getElementById("score-badge").innerHTML = `Điểm: <span>0</span>`;
         renderQuestion();
       }
 
-      function handleNameAnswer(letter) {
-        if (state.mode !== "name" || state.answered || !state.currentNote) return;
-        state.answered = true;
-
-        state.totalResponseMs += performance.now() - state.questionStartTime;
-        const isCorrect = letter === state.currentNote.letter;
-
-        if (isCorrect) {
-          state.score += 1;
-        } else if (!state.missedNotes.includes(state.currentNote.id)) {
-          state.missedNotes.push(state.currentNote.id);
-        }
-
-        document.getElementById("score-badge").innerHTML = `Điểm: <span>${state.score}</span>`;
-
-        document.querySelectorAll(".note-btn").forEach(btn => {
-          const bLetter = btn.dataset.note;
-          btn.disabled = true;
-          if (bLetter === state.currentNote.letter) {
-            btn.classList.add("correct-pick");
-          } else if (bLetter === letter && !isCorrect) {
-            btn.classList.add("wrong-pick");
-          } else {
-            btn.classList.add("dimmed");
-          }
-        });
-
-        const fb = document.getElementById("feedback-box");
-        const main = document.getElementById("feedback-main");
-        const sub = document.getElementById("feedback-sub");
-        const pill = document.getElementById("staff-status-pill");
-
-        pill.textContent = `Nốt ${state.currentNote.id}`;
-        if (isCorrect) {
-          fb.className = "feedback-box correct";
-          pill.classList.add("done");
-          main.textContent = `Chính xác! Nốt ${state.currentNote.id}`;
-        } else {
-          fb.className = "feedback-box wrong";
-          main.textContent = `Chưa đúng (${letter}) — đáp án là ${state.currentNote.id}`;
-        }
-
-        const posText = state.targetPositions.map(p => `D${p.string}-N${p.fret}`).join(" • ");
-        sub.textContent = `${state.currentNote.id} • ${posText}`;
-
-        renderStaff(state.currentNote, isCorrect ? "#34d399" : "#fb7185");
-        renderFretboard(state.targetPositions, isCorrect, false);
-        playGuitarTone(state.currentNote.freq);
-
-        if (state.autoAdvance) {
-          startAutoNextTimer(state.questionNum >= TOTAL_QUESTIONS ? finishSession : renderQuestion);
-        } else {
-          stopTimer();
-          setCenterSlot("next");
-        }
-      }
-
-      function handleFretTap(stringNum, fretNum, cx, sy) {
-        if (state.mode !== "fretboard" || state.answered || !state.currentNote) return;
-
-        const key = `${stringNum}-${fretNum}`;
-        const openObj = OPEN_STRING_MIDI.find(s => s.string === stringNum);
-        const tappedMidi = openObj.midi + fretNum;
-
-        if (tappedMidi === state.currentNote.midi) {
-          if (state.foundKeys.has(key)) {
-            playGuitarTone(midiToFreq(tappedMidi));
-            return;
-          }
-          state.foundKeys.add(key);
-          playGuitarTone(midiToFreq(tappedMidi));
-
-          const foundList = state.targetPositions.filter(p => state.foundKeys.has(p.key));
-          const totalPos = state.targetPositions.length;
-          const foundCount = foundList.length;
-
-          const pill = document.getElementById("staff-status-pill");
-          const fb = document.getElementById("feedback-box");
-          const main = document.getElementById("feedback-main");
-          const sub = document.getElementById("feedback-sub");
-
-          if (foundCount < totalPos) {
-            pill.textContent = `Đã tìm: ${foundCount} / ${totalPos} vị trí`;
-            fb.className = "feedback-box";
-            main.textContent = `Đúng D${stringNum}-N${fretNum}! Còn ${totalPos - foundCount} vị trí nữa...`;
-            sub.textContent = foundList.map(p => `D${p.string}-N${p.fret}`).join(" • ");
-            renderFretboard(foundList, true, true);
-          } else {
-            state.answered = true;
-            state.totalResponseMs += performance.now() - state.questionStartTime;
-
-            if (!state.madeMistake) {
-              state.score += 1;
-            } else if (!state.missedNotes.includes(state.currentNote.id)) {
-              state.missedNotes.push(state.currentNote.id);
-            }
-
-            document.getElementById("score-badge").innerHTML = `Điểm: <span>${state.score}</span>`;
-            pill.textContent = `Xong: ${state.currentNote.id}`;
-            pill.classList.add("done");
-
-            fb.className = "feedback-box correct";
-            main.textContent = state.madeMistake
-              ? `Hoàn thành ${state.currentNote.id} (có bấm nhầm)`
-              : `Xuất sắc! Đủ ${totalPos}/${totalPos} vị trí ${state.currentNote.id}`;
-            const posText = state.targetPositions.map(p => `D${p.string}-N${p.fret}`).join(" • ");
-            sub.textContent = `${state.currentNote.id} • ${posText}`;
-
-            renderStaff(state.currentNote, "#34d399");
-            renderFretboard(state.targetPositions, true, false);
-
-            if (state.autoAdvance) {
-              startAutoNextTimer(state.questionNum >= TOTAL_QUESTIONS ? finishSession : renderQuestion);
-            } else {
-              stopTimer();
-              setCenterSlot("next");
-            }
-          }
-        } else {
-          state.madeMistake = true;
-          playWrongThud();
-          showWrongFretFlash(cx, sy);
-          const fb = document.getElementById("feedback-box");
-          fb.className = "feedback-box wrong";
-          document.getElementById("feedback-main").textContent = `Sai rồi (D${stringNum}-N${fretNum}) — thử lại nhé!`;
-        }
-      }
-
-      // Tự vẽ lại cần đàn (ngang <-> dọc) khi xoay màn hình / thay đổi kích thước
-      function redrawForOrientation() {
-        if (state.currentNote) {
-          renderFretboard(state.lastHighlightList, state.lastHighlightCorrect, state.lastInteractive);
-        }
-      }
-
-      document.addEventListener("DOMContentLoaded", function () {
-        document.querySelectorAll(".note-btn").forEach(btn => {
-          btn.addEventListener("click", function () {
-            handleNameAnswer(btn.dataset.note);
-          });
-        });
-
+      function bindEvents() {
         document.querySelectorAll("[data-mode]").forEach(btn => {
           btn.addEventListener("click", function () {
             document.querySelectorAll("[data-mode]").forEach(b => b.classList.remove("active"));
@@ -2066,122 +1847,125 @@
             document.querySelectorAll("[data-filter]").forEach(b => b.classList.remove("active"));
             btn.classList.add("active");
             state.filter = btn.dataset.filter;
-            startNewSession();
+            if (!state.mapMode) startNewSession();
           });
         });
 
-        document.querySelectorAll("[data-speed]").forEach(btn => {
+        document.getElementById("map-toggle-btn").addEventListener("click", function () {
+          if (!state.mapMode) {
+            state.mapMode = true;
+            stopTimer();
+            state.mapSelectedNoteId = null;
+            updateUI();
+            updateMapHint();
+            renderFretboard([], true, false);
+          } else {
+            exitMapMode();
+          }
+        });
+
+        document.getElementById("map-back-btn").addEventListener("click", exitMapMode);
+
+        document.querySelectorAll("[data-map-match]").forEach(btn => {
           btn.addEventListener("click", function () {
-            document.querySelectorAll("[data-speed]").forEach(b => b.classList.remove("active"));
+            document.querySelectorAll("[data-map-match]").forEach(b => b.classList.remove("active"));
             btn.classList.add("active");
-            state.speedMs = parseInt(btn.dataset.speed, 10);
-            if (state.answered && state.autoAdvance) {
-              startAutoNextTimer(state.questionNum >= TOTAL_QUESTIONS ? finishSession : renderQuestion);
-            }
+            state.mapMatchMode = btn.dataset.mapMatch;
+            updateMapHint();
+            if (state.mapMode) renderFretboard([], true, false);
           });
+        });
+
+        document.getElementById("map-head-clear-btn").addEventListener("click", function () {
+          state.mapSelectedNoteId = null;
+          updateMapHint();
+          renderFretboard([], true, false);
         });
 
         document.getElementById("auto-toggle-btn").addEventListener("click", function () {
           state.autoAdvance = !state.autoAdvance;
-          updateAutoToggleUI();
-          if (state.answered) {
-            if (state.autoAdvance) {
-              startAutoNextTimer(state.questionNum >= TOTAL_QUESTIONS ? finishSession : renderQuestion);
-            } else {
-              stopTimer();
-              setCenterSlot("next");
-            }
+          this.textContent = state.autoAdvance ? "Tự động: BẬT" : "Tự động: TẮT";
+          this.classList.toggle("auto-on", state.autoAdvance);
+          this.classList.toggle("auto-off", !state.autoAdvance);
+          if (state.answered && !state.mapMode) {
+            scheduleNextQuestion();
           }
         });
 
-        document.getElementById("next-manual-btn").addEventListener("click", function () {
-          if (!state.answered) return;
-          if (state.questionNum >= TOTAL_QUESTIONS) {
-            finishSession();
-          } else {
-            renderQuestion();
-          }
+        document.querySelectorAll("[data-delay]").forEach(btn => {
+          btn.addEventListener("click", function () {
+            document.querySelectorAll("[data-delay]").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            state.delayMs = Number(btn.dataset.delay);
+          });
         });
 
-        document.getElementById("staff-panel").addEventListener("click", function () {
-          if (state.currentNote) playGuitarTone(state.currentNote.freq);
+        document.querySelectorAll(".note-btn").forEach(btn => {
+          btn.addEventListener("click", function () {
+            handleNameAnswer(btn.dataset.note, btn);
+          });
         });
 
+        document.getElementById("next-manual-btn").addEventListener("click", goNextOrFinish);
         document.getElementById("header-reset-btn").addEventListener("click", startNewSession);
+        document.getElementById("restart-btn").addEventListener("click", startNewSession);
+        document.getElementById("history-restart-btn").addEventListener("click", startNewSession);
 
         document.getElementById("history-btn").addEventListener("click", function () {
-          document.getElementById("confirm-clear-row").classList.remove("open");
           renderHistoryModal();
+          document.getElementById("clear-confirm-box").classList.remove("open");
           document.getElementById("history-modal").classList.add("open");
         });
 
         document.getElementById("summary-history-btn").addEventListener("click", function () {
           document.getElementById("summary-modal").classList.remove("open");
-          document.getElementById("confirm-clear-row").classList.remove("open");
           renderHistoryModal();
+          document.getElementById("clear-confirm-box").classList.remove("open");
           document.getElementById("history-modal").classList.add("open");
         });
 
         document.getElementById("close-history-btn").addEventListener("click", function () {
-          document.getElementById("confirm-clear-row").classList.remove("open");
           document.getElementById("history-modal").classList.remove("open");
         });
 
-        document.getElementById("history-restart-btn").addEventListener("click", startNewSession);
-        document.getElementById("restart-btn").addEventListener("click", startNewSession);
-
-        document.getElementById("clear-history-btn").addEventListener("click", function () {
-          if (loadHistory().length === 0) return;
-          document.getElementById("confirm-clear-row").classList.add("open");
+        document.getElementById("ask-clear-btn").addEventListener("click", function () {
+          document.getElementById("clear-confirm-box").classList.add("open");
         });
 
         document.getElementById("cancel-clear-btn").addEventListener("click", function () {
-          document.getElementById("confirm-clear-row").classList.remove("open");
+          document.getElementById("clear-confirm-box").classList.remove("open");
         });
 
         document.getElementById("confirm-clear-btn").addEventListener("click", function () {
-          try {
-            localStorage.removeItem(HISTORY_KEY);
-          } catch (e) {}
-          document.getElementById("confirm-clear-row").classList.remove("open");
+          localStorage.removeItem(HISTORY_KEY);
+          document.getElementById("clear-confirm-box").classList.remove("open");
           renderHistoryModal();
         });
 
-        document.getElementById("history-modal").addEventListener("click", function (e) {
-          if (e.target.id === "history-modal") {
-            document.getElementById("confirm-clear-row").classList.remove("open");
-            document.getElementById("history-modal").classList.remove("open");
-          }
-        });
-
-        document.addEventListener("keydown", function (e) {
-          if (e.repeat) return;
-          if (document.getElementById("summary-modal").classList.contains("open") ||
-              document.getElementById("history-modal").classList.contains("open")) {
-            return;
-          }
-          const key = e.key.toUpperCase();
-          if (state.mode === "name" && ["C", "D", "E", "F", "G", "A", "B"].includes(key)) {
-            handleNameAnswer(key);
-          } else if (key === "R" && state.currentNote) {
-            playGuitarTone(state.currentNote.freq);
-          } else if ((e.code === "Space" || e.code === "Enter") && state.answered && !state.autoAdvance) {
-            e.preventDefault();
-            if (state.questionNum >= TOTAL_QUESTIONS) {
-              finishSession();
-            } else {
-              renderQuestion();
+        let resizeTimer = null;
+        function handleResize() {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(() => {
+            if (state.mapMode) {
+              renderFretboard([], true, false);
+            } else if (state.currentNote) {
+              renderStaff(state.currentNote, state.answered ? "#34d399" : "#f8fafc");
+              if (state.answered) {
+                renderFretboard(state.targetPositions, true, false);
+              } else {
+                const found = state.targetPositions.filter(p => state.foundKeys.has(p.key));
+                renderFretboard(state.mode === "fretboard" ? found : [], true, state.mode === "fretboard");
+              }
             }
-          }
-        });
+          }, 120);
+        }
+        window.addEventListener("resize", handleResize);
+        window.addEventListener("orientationchange", handleResize);
+      }
 
-        window.addEventListener("resize", redrawForOrientation);
-        window.addEventListener("orientationchange", function () {
-          setTimeout(redrawForOrientation, 120);
-        });
-
-        updateAutoToggleUI();
-        renderQuestion();
+      document.addEventListener("DOMContentLoaded", function () {
+        bindEvents();
+        startNewSession();
       });
     })();
   </script>
